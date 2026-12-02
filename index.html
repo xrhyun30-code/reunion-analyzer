@@ -2909,6 +2909,10 @@
         return;
       }
       if (!wizEl.classList.contains('on') || !W.rep) return;
+      // 자유 서술·입력칸에서 타이핑할 때는 단축키를 먹이지 않는다
+      var tg = e.target;
+      var tag = (tg && tg.tagName) ? String(tg.tagName).toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (tg && tg.isContentEditable)) return;
       if (e.key >= '1' && e.key <= '9'){
         var btns = $$('#wizBody .qopt');
         var idx = parseInt(e.key, 10) - 1;
