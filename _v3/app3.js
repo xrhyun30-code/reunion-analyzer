@@ -651,7 +651,13 @@
     var enter = $('#introEnter');
     if (enter) enter.addEventListener('click', closeIntro);
     introEl.addEventListener('click', function(e){ if (e.target === introEl) closeIntro(); });
-    introT = setTimeout(closeIntro, 2800);
+    var hold = false;
+    try{ hold = /[?&]intro=hold/.test(location.search); }catch(e){}
+    if (!hold) introT = setTimeout(closeIntro, 2800);
+    else {
+      var skip = introEl.querySelector('.iskip');
+      if (skip && skip.parentNode) skip.parentNode.removeChild(skip);
+    }
   }
 
   /* ---------------- 초기화 ---------------- */
@@ -679,7 +685,11 @@
     var wc = $('#wizClose');
     if (wc) wc.addEventListener('click', closeWiz);
     document.addEventListener('keydown', function(e){
-      if (e.key === 'Escape' && wizEl.classList.contains('on')) closeWiz();
+      if (e.key === 'Escape'){
+        if (sheetEl.classList.contains('on')){ closeSheet(); return; }
+        if (wizEl.classList.contains('on')) closeWiz();
+        return;
+      }
       if (!wizEl.classList.contains('on') || !W.rep) return;
       if (e.key >= '1' && e.key <= '9'){
         var btns = $$('#wizBody .qopt');

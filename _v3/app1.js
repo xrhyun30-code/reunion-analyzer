@@ -87,7 +87,6 @@
     sheetEl.setAttribute('aria-hidden', 'true');
   }
   if (backdropEl) backdropEl.addEventListener('click', closeSheet);
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeSheet(); });
 
   function copyText(t, okMsg){
     function last(){ showCopySheet(t); }
