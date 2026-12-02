@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+
+# 로컬 원본 일러스트(2.4MB) — 배포에는 JPG만
+assets/hero-luxury.png
+promo/live-site-desktop.png
