@@ -10,7 +10,7 @@ index.html 안에서
 로 감싸 두었다. 이 스크립트가 그 블록을 걷어내고 미니앱용 <title> 을 넣는다.
 
 미니앱은 파일 하나로 단독 동작해야 하므로, 럭셔리 오프닝 일러스트는
-assets/hero-luxury-mini.jpg 를 base64 data URI 로 바꿔 HERO_SRC 상수 하나에만
+assets/hero-yeoji-mini.jpg 를 base64 data URI 로 바꿔 HERO_SRC 상수 하나에만
 넣는다(두 곳의 <img> 가 같은 값을 쓰므로 파일 안에 한 번만 들어간다).
 
 사용법:
@@ -27,10 +27,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))   # /workspace
 APP = os.path.dirname(HERE)
 SRC = os.path.join(APP, "index.html")
 DST = os.path.join(ROOT, "miniapps", "reunion-analyzer", "index.html")
-HERO = os.path.join(APP, "assets", "hero-luxury-mini.jpg")
+HERO = os.path.join(APP, "assets", "hero-yeoji-mini.jpg")
 
-TITLE = "🌙 매일 밤 이별"
-OLD_CONST = "var HERO_SRC = 'assets/hero-luxury.jpg';"
+TITLE = "여지 · 매일 밤 이별"
+OLD_CONST = "var HERO_SRC = 'assets/hero-yeoji.jpg';"
 
 
 def main():

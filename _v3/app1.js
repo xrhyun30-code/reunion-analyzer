@@ -3,12 +3,32 @@
 
   /* ============ 배포 설정 ============ */
   var CONFIG = {
-    // 리포트·전자책 판매 페이지 주소. 비우면 '준비 중' 안내가 뜬다.
-    reportUrl: '',
+    // 전자책 판매 페이지 주소. 비우면 '준비 중' 안내가 뜬다.
     ebookUrl: '',
     shareUrl: 'https://xrhyun30-code.github.io/reunion-analyzer/'
   };
   var PRICE_REPORT = 2900;
+  var BETA_LABEL = '정가 2,900원 · 베타 무료 오픈';
+  var SURVEY_KEY = 'mnmb.v4.survey';
+  var SURVEY_OPTS = [
+    { k:'yes', l:'있어요, 낼 의향 있어요' },
+    { k:'mid', l:'1,900원이면 볼래요' },
+    { k:'free', l:'무료면 좋아요' }
+  ];
+  var COMMUNITY = {
+    heal: {
+      kicker:'회복 커뮤니티 · 베타 준비 중',
+      killer:'울어도 벤츠에서 울자',
+      body:'잘 우는 사람은 아직 다정한 사람이야. 이별 직후의 밤을 혼자 지나지 않도록, 같은 시간을 견디는 사람들만 들어오는 조용한 방을 준비하고 있어.',
+      note:'지금은 알림만 받아둘 수 있어. 문이 열리면 가장 먼저 알려줄게.'
+    },
+    meet: {
+      kicker:'프리미엄 새로운 만남 · 베타 준비 중',
+      killer:'사람은 사람으로 잊는다',
+      body:'잊으려고 애쓰는 밤이 길어질수록, 마음은 더 그 사람 쪽으로 돌아가. 대신 새로운 사람을 만나는 일. 검증된 소개로만 여는 별도의 공간이야.',
+      note:'입장권이 필요한 별도 공간이야. 지금은 오픈 알림만 신청할 수 있어.'
+    }
+  };
 
   window.__errs = [];
   window.addEventListener('error', function(e){ try{ window.__errs.push(String(e.message || e)); }catch(_){ } });
@@ -115,7 +135,7 @@
   function showCopySheet(t){
     openSheet('<h3 id="sheetTitle">복사할 문장</h3>' +
       '<p class="sh-sub">아래 글을 길게 눌러 전체 선택한 뒤 복사해 줘.</p>' +
-      '<div id="copyBox" style="white-space:pre-wrap;font-size:13px;line-height:1.75;color:#F2EDE0;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:13px;-webkit-user-select:text;user-select:text">' + esc(t) + '</div>' +
+      '<div id="copyBox" style="white-space:pre-wrap;font-size:13px;line-height:1.8;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:14px;-webkit-user-select:text;user-select:text">' + esc(t) + '</div>' +
       '<button class="btn ghost wide" type="button" style="margin-top:10px" data-close="1">닫기</button>');
     try{
       var box = document.getElementById('copyBox');
@@ -130,7 +150,17 @@
     $$('#sheetBody [data-close]').forEach(function(b){ b.addEventListener('click', closeSheet); });
     $$('#sheetBody [data-soon]').forEach(function(b){
       b.addEventListener('click', function(){
-        toast('결제 연결 중이야. 그동안 15초 체험으로 먼저 봐 🌙');
+        toast('지금은 준비 중이야. 열리면 가장 먼저 알려줄게.');
+      });
+    });
+    $$('#sheetBody [data-notify]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var which = b.getAttribute('data-notify');
+        var box = lsGet('mnmb.v4.notify') || {};
+        box[which] = Date.now();
+        lsSet('mnmb.v4.notify', box);
+        closeSheet();
+        toast('알림 신청했어. 문이 열리면 가장 먼저 알려줄게 🤍');
       });
     });
   }
@@ -387,7 +417,7 @@
           { v:'birthday', l:'생일', w:4 }, { v:'anniv', l:'둘의 기념일', w:3 },
           { v:'season', l:'연말·크리스마스·계절', w:4 }, { v:'none', l:'딱히 없어', w:0 } ] },
         { id:'excuse', q:'자연스러운 연락 명분이 있어?', sub:'명분이 있으면 “연락하고 싶어서”보다 훨씬 가볍게 닿아.', opts:[
-          { v:'object', l:'돌려받을 물건·정산할 돈', w:4 }, { v:'hobby', l:'같이 하던 취미·반려동물', w:3 },
+          { v:'object', l:'돌려받을 물건·정산할 돈', w:4 }, { v:'hobby', l:'같이 하던 취미·자주 가던 곳', w:3 },
           { v:'friend', l:'공통 지인·모임', w:2 }, { v:'work', l:'업무·정보', w:2 },
           { v:'none', l:'없어', w:-2 } ] },
         { id:'pattern', q:'예전 그 사람 답장 패턴은?', sub:'과거 패턴이 지금 첫 답장을 예측하는 가장 좋은 자료야.', opts:[

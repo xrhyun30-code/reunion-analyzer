@@ -1,7 +1,7 @@
 {
-  "name": "매일 밤 이별 — 48문항 심층 리포트",
-  "short_name": "매일밤이별",
-  "description": "이별 심리 패턴 & 관계 역학 기반. 18문항 속마음 해독, 15문항 재회 골든타임, 15문항 이별 원인 리포트. 밤마다 무료 연락 카드와 속마음 타로, 상담사 루나의 답장까지.",
+  "name": "여지 · 매일 밤 이별 — 48문항 심층 리포트",
+  "short_name": "여지",
+  "description": "관계를 정리하는 작은 시간. 18문항 속마음 해독, 15문항 재회 골든타임, 15문항 이별 원인 리포트. 밤마다 무료 연락 카드와 속마음 타로, 못 보낸 말에 대한 여지의 답장까지.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
@@ -13,8 +13,8 @@
     "browser"
   ],
   "orientation": "portrait-primary",
-  "background_color": "#080B1A",
-  "theme_color": "#080B1A",
+  "background_color": "#F7F4EE",
+  "theme_color": "#F7F4EE",
   "categories": [
     "lifestyle",
     "social"
@@ -54,7 +54,7 @@
       ]
     },
     {
-      "name": "못 보낸 마음 · 루나의 답장",
+      "name": "못 보낸 마음 · 여지의 답장",
       "short_name": "마음",
       "url": "./?tab=letter",
       "icons": [
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "name": "재회 서재 — 리포트 3종 · 전자책 4권",
+      "name": "여지 서재 — 리포트 3종 · 전자책 4권",
       "short_name": "서재",
       "url": "./?tab=books",
       "icons": [

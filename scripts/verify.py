@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""매일 밤 이별 v3.0 — 배포 패키지 자체 점검.
+"""여지 · 매일 밤 이별 v4.0 (베타 테스트 에디션) — 배포 패키지 자체 점검.
 
     python3 scripts/verify.py
 
-1) index.html 메타태그 · PWA/공유 태그 · 럭셔리 오프닝
+1) index.html 메타태그 · PWA/공유 태그 · 여지 오프닝
 2) 자원 경로 · 외부 CDN 의존 · 히어로 이미지 규격
-3) manifest.json · 아이콘 실물 크기
+3) manifest.json · 아이콘 실물 크기 · 서비스워커 버전
 4) 인라인 <script> 문법 (esprima)
-5) quickjs + 가짜 DOM 으로 앱 초기화 · 48문항 리포트 엔진을 실제로 돌려 본다
-6) miniapps/ 동기화본이 단독 동작 조건(외부 참조·base64 히어로)을 지키는지
+5) quickjs + 가짜 DOM 으로 앱 초기화 · 48문항 엔진 · 자유 서술 · 수요조사
+6) 베타 무료 구조(잠금/결제 제거) · 여지 카피
+7) miniapps/ 동기화본이 단독 동작 조건(외부 참조·base64 히어로)을 지키는지
 """
 
 import json
@@ -44,7 +45,7 @@ src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
 doc = LH.fromstring(src)
 
 # ------------------------------------------------------------------ 1. 메타
-print("[1] 메타태그 · 공유 · 오프닝")
+print("[1] 메타태그 · 공유 · 여지 오프닝")
 meta = {}
 for m in doc.iter("meta"):
     k = m.get("name") or m.get("property")
@@ -57,18 +58,26 @@ need = ["viewport", "color-scheme", "theme-color", "description",
         "twitter:card", "twitter:title"]
 miss = [n for n in need if n not in meta]
 check(not miss, "필수 메타 %d종 존재%s" % (len(need), "" if not miss else " (누락: %s)" % miss))
-check(meta.get("og:title", "").startswith("매일 밤 이별"), "og:title 브랜드 반영")
+check(meta.get("og:title", "").startswith("여지"), "og:title 여지 브랜드 반영")
 check("속마음" in meta.get("og:title", ""), "og:title 에 '속마음' 포함")
-check(meta.get("theme-color") == "#080B1A", "theme-color 다크 네이비")
+check(meta.get("theme-color") == "#F7F4EE", "theme-color 웜 아이보리 #F7F4EE")
+check(meta.get("color-scheme") == "light", "color-scheme light")
+check(meta.get("apple-mobile-web-app-title") == "여지", "홈 화면 이름 '여지'")
 check(meta.get("og:image", "").startswith("https://xrhyun30-code.github.io/reunion-analyzer/icons/"),
       "og:image 절대 주소")
 t = doc.find(".//title")
-check(t is not None and "매일 밤 이별" in t.text, "<title> 브랜드 반영")
-check('id="intro"' in src and "입장하기" in src, "럭셔리 오프닝(스플래시) 마크업")
-check("그 사람의 밤을 읽는 시간" in src, "오프닝 카피")
-check('class="banner"' in src, "본 화면 히어로 배너")
-check("수만 건" not in src, "과장 문구('수만 건') 제거")
+check(t is not None and t.text.startswith("여지"), "<title> 여지 브랜드 반영")
+check('id="intro"' in src and "입장하기" in src, "여지 오프닝(스플래시) 마크업")
+check("관계를 정리하는 작은 시간" in src, "오프닝 카피")
+check("setTimeout(closeIntro, 2400)" in src, "오프닝 2.4초 자동 전환")
+check('class="banner"' in src, "본 화면 에디토리얼 히어로")
+check('class="logo"' in src and "YEOJI" in src, "상단 여지 / YEOJI 로고")
 check("이별 심리 패턴" in src, "품격 문구 반영")
+check("수만 건" not in src, "과장 문구('수만 건') 없음")
+
+# 고양이·이전 상담사 캐릭터 흔적 없음
+for banned in ("고양이", "강아지", "반려동물", "루나", "LUNA", "Luna", "hero-luxury", "달빛 고양이"):
+    check(banned not in src, "제거 확인: %s" % banned)
 
 # ------------------------------------------------------------------ 2. 자원
 print("\n[2] 자원 경로 · 히어로 이미지")
@@ -85,25 +94,27 @@ ext = [e for e in ext if "canonical" not in e]
 check(not ext, "외부 CDN/폰트 링크 없음%s" % ("" if not ext else " (%s)" % ext))
 check("prompt:" not in src and "pickle://" not in src, "미니앱 전용 링크 없음")
 
-hero = os.path.join(ROOT, "assets", "hero-luxury.jpg")
-check(os.path.exists(hero), "럭셔리 히어로 JPG 존재")
+hero = os.path.join(ROOT, "assets", "hero-yeoji.jpg")
+check(os.path.exists(hero), "여지 히어로 JPG 존재")
 if os.path.exists(hero):
     im = Image.open(hero)
     kb = os.path.getsize(hero) / 1024
-    check(800 <= im.size[0] <= 900, "히어로 폭 %dpx (800~900)" % im.size[0])
-    check(100 <= kb <= 160, "히어로 용량 %.0fKB (100~160KB)" % kb)
-mini = os.path.join(ROOT, "assets", "hero-luxury-mini.jpg")
+    check(im.size[0] == 800, "히어로 폭 %dpx (800)" % im.size[0])
+    check(80 <= kb <= 120, "히어로 용량 %.1fKB (80~120KB)" % kb)
+    check(im.size[1] >= 900, "히어로 세로 %dpx (에디토리얼 4:5)" % im.size[1])
+mini = os.path.join(ROOT, "assets", "hero-yeoji-mini.jpg")
 check(os.path.exists(mini), "미니앱용 히어로 JPG 존재")
 if os.path.exists(mini):
     kb2 = os.path.getsize(mini) / 1024
-    check(80 <= kb2 <= 120, "미니앱 히어로 %.0fKB (80~120KB)" % kb2)
-check("var HERO_SRC = 'assets/hero-luxury.jpg';" in src, "HERO_SRC 상수 경로")
+    check(kb2 <= 90, "미니앱 히어로 %.1fKB (≤90KB)" % kb2)
+check("var HERO_SRC = 'assets/hero-yeoji.jpg';" in src, "HERO_SRC 상수 경로")
 
 # ------------------------------------------------------------------ 3. manifest
-print("\n[3] manifest · 아이콘")
+print("\n[3] manifest · 아이콘 · 서비스워커")
 man = json.load(open(os.path.join(ROOT, "manifest.json"), encoding="utf-8"))
-check("매일 밤 이별" in man["name"], "manifest 이름")
-check(man["theme_color"] == "#080B1A", "manifest 테마 컬러")
+check("여지" in man["name"], "manifest 이름")
+check(man["theme_color"] == "#F7F4EE", "manifest 테마 컬러")
+check(man["background_color"] == "#F7F4EE", "manifest 배경 컬러")
 check(len(man.get("shortcuts", [])) == 3, "바로가기 3개")
 for ico in man["icons"]:
     p = os.path.join(ROOT, ico["src"])
@@ -116,8 +127,8 @@ og = Image.open(os.path.join(ROOT, "icons/og-1200x630.png")).size
 check(og == (1200, 630), "OG 이미지 1200x630")
 
 sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-check("var VERSION = '3.0.0';" in sw, "서비스워커 VERSION v3.0.0")
-check("./assets/hero-luxury.jpg" in sw, "서비스워커 히어로 캐시 포함")
+check("var VERSION = '4.0.0';" in sw, "서비스워커 VERSION v4.0.0")
+check("./assets/hero-yeoji.jpg" in sw, "서비스워커 히어로 캐시 포함")
 
 # ------------------------------------------------------------------ 4. 문법
 print("\n[4] 인라인 스크립트 문법")
@@ -131,7 +142,7 @@ for i, sc in enumerate(scripts):
         fail("script #%d 문법 오류: %s" % (i + 1, e))
 
 # ------------------------------------------------------------------ 5. quickjs
-print("\n[5] quickjs + 가짜 DOM 실행")
+print("\n[5] quickjs + 가짜 DOM 실행 (48문항 · 자유 서술 · 수요조사)")
 import quickjs
 
 STUB = r"""
@@ -191,8 +202,10 @@ globalThis.requestAnimationFrame = function(){ return ++__iv; };
 HOOK = r"""
 window.__t = {
   ARCH:ARCH, VERDICTS:VERDICTS, MOODS:MOODS, BOOKS:BOOKS, REPORTS:REPORTS,
-  PRICE_REPORT:PRICE_REPORT,
+  PRICE_REPORT:PRICE_REPORT, BETA_LABEL:BETA_LABEL, SURVEY_OPTS:SURVEY_OPTS,
+  COMMUNITY:COMMUNITY, HERO_SRC:HERO_SRC,
   computeReport:computeReport, scoreOf:scoreOf, rawScore:rawScore,
+  notesOf:notesOf, notesSection:notesSection, surveyState:surveyState, surveyLabel:surveyLabel,
   buildLetter:buildLetter, detectMood:detectMood,
   ynData:ynData, daysSince:daysSince, dayKey:dayKey, won:won,
   localStorage:localStorage, keysWith:keysWith,
@@ -229,6 +242,9 @@ TESTS = r"""
     });
     if (rep.price !== 2900) bad(rep.id + ' 가격 ' + rep.price);
   });
+  if (t.PRICE_REPORT !== 2900) bad('정가 상수');
+  if (t.BETA_LABEL !== '정가 2,900원 · 베타 무료 오픈') bad('베타 배지 문구');
+  if (t.HERO_SRC !== 'assets/hero-yeoji.jpg') bad('히어로 경로 ' + t.HERO_SRC);
 
   // 2) 최고/최저/무작위 조합으로 리포트 생성
   var combo = 0, minS = 999, maxS = -1, sectionMin = 99, htmlMin = 1e9;
@@ -254,6 +270,7 @@ TESTS = r"""
       if (!r.line || r.line.length < 40) bad(rep.id + ' 요약 짧음');
       if (!r.risk || !r.risk.t || !r.risk.body) bad(rep.id + ' 위험 포인트 없음');
       if (!r.sections || r.sections.length < 5) bad(rep.id + ' 섹션 5개 미만: ' + (r.sections || []).length);
+      if (r.noteCount !== 0) bad(rep.id + ' 자유 서술 없는데 noteCount ' + r.noteCount);
       sectionMin = Math.min(sectionMin, r.sections.length);
       r.sections.forEach(function(s){
         if (!s.em || !s.h || !s.en) bad(rep.id + ' 섹션 머리 빈값');
@@ -281,7 +298,42 @@ TESTS = r"""
     out.stats[rep.id] = [b, a];
   });
 
-  // 4) 마음 온도/편지/감지
+  // 3-1) 건너뛴 문항 처리 — 남은 답으로 추정, 0점으로 떨어지지 않음
+  t.REPORTS.forEach(function(rep){
+    var full = {}, part = {};
+    rep.qs.forEach(function(q, i){
+      var mx = q.opts[0];
+      q.opts.forEach(function(o){ if (o.w > mx.w) mx = o; });
+      full[q.id] = mx.v;
+      if (i < 5) part[q.id] = mx.v;
+    });
+    var sFull = t.scoreOf(rep, full), sPart = t.scoreOf(rep, part);
+    if (Math.abs(sFull - sPart) > 3) bad(rep.id + ' 부분 응답 점수 어긋남 ' + sFull + '/' + sPart);
+    if (sPart < rep.slo || sPart > rep.shi) bad(rep.id + ' 부분 응답 범위 ' + sPart);
+  });
+
+  // 4) 자유 서술 반영
+  var rep = t.REPORTS[0];
+  var ans = { contact:'cut', days:'d6', who:'them', how:'text', lastword:'rest', len:'l' };
+  ans._notes = {
+    how: '그날 카톡으로 통보받았어. 그 문장을 아직도 다시 읽고 있어. 차단은 아니야.',
+    days: '한 달쯤 됐어요.',
+    lastword: '네가 마지막에 잠깐 쉬자고 했어. 그 말이 자꾸 떠올라.',
+    fear: '가'
+  };
+  var withNotes = t.computeReport(rep, ans);
+  var nList = t.notesOf(ans);
+  out.stats.notes = nList.length;
+  if (nList.length !== 3) bad('자유 서술 파싱 ' + nList.length + ' (짧은 문장 제외해야 함)');
+  if (withNotes.noteCount !== 3) bad('noteCount ' + withNotes.noteCount);
+  var first = withNotes.sections[0];
+  if (!first || first.en !== 'Your Words') bad('자유 서술 섹션이 맨 앞이 아님');
+  if (first && first.html.indexOf('그 문장을 아직도 다시 읽고 있어') < 0) bad('자유 서술 인용 누락');
+  if (first && first.html.indexOf('「') < 0) bad('인용부호 누락');
+  if (first && first.html.indexOf('undefined') >= 0) bad('자유 서술 섹션 undefined');
+  if (withNotes.sections.length !== t.computeReport(rep, {contact:'cut'}).sections.length + 1) bad('섹션 수 증가 없음');
+
+  // 5) 마음 온도/편지/감지
   var sample='오늘 네가 좋아하던 카페 앞을 지나갔어. 아무 일도 아닌 척 걸었는데 문 앞에서 한참 멈춰 있었어.';
   t.MOODS.forEach(function(m){
     var txt=t.buildLetter(sample, m.k);
@@ -295,14 +347,14 @@ TESTS = r"""
   for(var k in cases){ got[k]=t.detectMood(k); if(got[k]!==cases[k]) bad('감지 실패 '+k+' -> '+got[k]); }
   out.stats.detect=got;
 
-  // 5) Yes/No 카드
+  // 6) Yes/No 카드
   ['yes','wait','no'].forEach(function(v){
     var d=t.ynData(v);
     if(d.why.length!==3) bad('카드 근거 3개 아님: '+v);
     if(!d.t||!d.line||!d.do||!d.bad) bad('카드 빈 필드: '+v);
   });
 
-  // 6) 저장/불러오기
+  // 7) 저장/불러오기
   var key=t.saveLetter('테스트 문장입니다', 'miss', '답장 본문');
   if(!key) bad('편지 저장 실패');
   var list=t.loadLetters();
@@ -310,13 +362,22 @@ TESTS = r"""
   t.localStorage.removeItem(key);
   if(t.loadLetters().length!==0) bad('편지 삭제 실패');
 
-  // 7) 전자책 가격
+  // 8) 수요조사 · 커뮤니티
+  var sv = t.surveyState();
+  if (sv.yes!==0||sv.mid!==0||sv.free!==0) bad('수요조사 초기값 ' + JSON.stringify(sv));
+  if (t.SURVEY_OPTS.length !== 3) bad('수요조사 보기 3개 아님');
+  out.stats.surveyOpts = t.SURVEY_OPTS.map(function(o){ return o.k; });
+  if (t.surveyLabel('mid').indexOf('1,900') < 0) bad('수요조사 라벨');
+  if (!t.COMMUNITY.heal || t.COMMUNITY.heal.killer !== '울어도 벤츠에서 울자') bad('회복 커뮤니티 문구');
+  if (!t.COMMUNITY.meet || t.COMMUNITY.meet.killer !== '사람은 사람으로 잊는다') bad('새로운 만남 문구');
+
+  // 9) 전자책 가격
   var single=0; t.BOOKS.forEach(function(b){ single+=b.pr; });
   out.stats.books={single:single, set:21600};
   if(single!==22600) bad('개별 합계 '+single);
   if(!(21600<single)) bad('세트가 개별보다 비쌈');
 
-  // 8) 날짜
+  // 10) 날짜
   var ds=t.daysSince('2026-11-01');
   if(!(typeof ds==='number' && ds>=0)) bad('daysSince 실패: '+ds);
   if(t.daysSince('abc')!==null) bad('잘못된 날짜 통과');
@@ -346,12 +407,30 @@ try:
             fail("로직: " + e)
     else:
         ok("리포트 엔진 통과 (48문항 · 3종 · %d조합 · 5+섹션)" % res["stats"]["combos"])
+        ok("자유 서술 %d개 반영 · 건너뛰기 점수 보정 · 수요조사 %s"
+           % (res["stats"]["notes"], "/".join(res["stats"]["surveyOpts"])))
         ok("점수 변별력 · 편지 %d종 · 감지 · 저장/삭제 · 카드 · 전자책" % res["stats"]["moodCount"])
 except Exception as e:
     fail("로직 테스트 실패: %s" % str(e)[:400])
 
-# ------------------------------------------------------------------ 6. 미니앱
-print("\n[6] 미니앱 동기화본")
+# ------------------------------------------------------------------ 6. 베타 구조
+print("\n[6] 베타 무료 구조 · 여지 카피")
+check("정가 2_900원".replace("_", ",") in src or "정가 2,900원 · 베타 무료 오픈" in src, "정가 2,900원 · 베타 무료 오픈 배지")
+for gone in ("lockwrap", "data-pay", "2,900원으로 열기", "15초 체험", "paySheet", "결제하고 열기"):
+    check(gone not in src, "결제 잠금 제거: %s" % gone)
+check("조금 더 설명하고 싶다면" in src, "문항 자유 서술 칸 라벨")
+check("이 질문 건너뛰기" in src, "문항 건너뛰기")
+check("이 리포트, 정식 출시되면 2,900원 내고 볼 의향 있어?" in src, "수요조사 질문")
+check("1,900원이면" in src, "수요조사 1,900원 보기")
+check("울어도 벤츠에서 울자" in src, "회복 커뮤니티 킬러 카피")
+check("사람은 사람으로 잊는다" in src, "프리미엄 새로운 만남 킬러 카피")
+check('data-panel="today"' in src and 'data-panel="letter"' in src and 'data-panel="books"' in src,
+      "무료 루틴 3탭 유지")
+check("오늘의 연락 카드" in src and "속마음 타로 3장" in src, "오늘 탭 카드·타로 유지")
+check("못 보낸 마음" in src and "YEOJI · 답장" in src, "마음 탭 편지·답장 유지")
+
+# ------------------------------------------------------------------ 7. 미니앱
+print("\n[7] 미니앱 동기화본")
 MP = os.path.join(WORK, "miniapps", "reunion-analyzer", "index.html")
 if not os.path.exists(MP):
     fail("미니앱 파일 없음 (scripts/sync_miniapp.py 실행 필요)")
@@ -365,7 +444,7 @@ else:
     check(not re.findall(r'(?:src|href)="assets/', ms), "상대 자원 참조 없음")
     check("data:image/jpeg;base64," in ms, "히어로 base64 인라인")
     check(ms.count("data:image/jpeg;base64,") == 1, "히어로 base64 1회만 (중복 없음)")
-    check("<title>🌙 매일 밤 이별</title>" in ms, "미니앱 제목")
+    check("<title>여지 · 매일 밤 이별</title>" in ms, "미니앱 제목")
     size_kb = len(ms.encode("utf-8")) / 1024
     check(size_kb < 420, "미니앱 HTML %.0fKB (<420KB)" % size_kb)
     for sc in re.findall(r"<script>(.*?)</script>", ms, re.S):

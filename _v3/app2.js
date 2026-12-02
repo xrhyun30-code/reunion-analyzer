@@ -37,11 +37,70 @@
   }
   function scoreOf(rep, ans){
     var raw = rawScore(rep, ans);
+    var answered = 0;
+    rep.qs.forEach(function(q){ if (O(rep, ans, q.id)) answered++; });
+    // 건너뛴 문항이 있으면 남은 답으로 전체를 추정한다 (0으로 치지 않게)
+    if (answered && answered < rep.qs.length) raw = raw * rep.qs.length / answered;
     var t = (raw - rep.lo) / (rep.hi - rep.lo);
     return clamp(Math.round(rep.slo + t * (rep.shi - rep.slo)), rep.slo, rep.shi);
   }
   function pp(t){ return '<p>' + t + '</p>'; }
   function ull(arr){ return '<ul>' + arr.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
+
+  /* =====================================================================
+     자유 서술 반영 — 답(선택지)과 함께 적어 둔 문장을 읽는다.
+     ===================================================================== */
+  function notesOf(ans){
+    var src = (ans && ans._notes) || {};
+    var out = [];
+    for (var k in src){
+      if (!Object.prototype.hasOwnProperty.call(src, k)) continue;
+      var t = String(src[k] == null ? '' : src[k]).replace(/\s+/g, ' ').trim();
+      if (t.length >= 2) out.push({ qid: k, text: t });
+    }
+    return out;
+  }
+  var NOTE_CLUES = [
+    { re: /(차단|삭제|프사|비공개|잠금)/, t: '차단·삭제·프사 이야기가 나온다는 건, 관계의 통로 자체가 네 하루를 붙잡고 있다는 뜻이야. 이 리포트에서 “보내지 않는 용기”를 여러 번 말한 이유가 여기 있어. 통로를 확인하는 시간만큼 네 저녁이 사라져.' },
+    { re: /(읽씹|답장이 없|답이 없|연락이 안|연락|카톡|문자|전화)/, t: '네 문장에는 연락의 온도가 아직 살아 있어. 그래서 이 리포트는 “언제 보낼까”보다 “보낸 뒤에 네가 어떤 하루를 보낼 수 있는가”를 먼저 물어. 문장은 짧게, 기다림은 길게.' },
+    { re: /(술|취한|취해서|새벽에 보냈)/, t: '술김에 보낸 연락을 직접 적었다는 건, 그 밤의 후회까지 네가 기억하고 있다는 뜻이야. 그 기억은 지우는 게 아니라 “다음에 같은 밤이 왔을 때 하지 않는 것”으로 쓰면 돼.' },
+    { re: /(새 사람|다른 사람|소개팅|연애|썸)/, t: '새 사람 이야기를 적었구나. 이 변수는 네가 통제할 수 없어. 통제할 수 없는 것을 문장에 넣는 순간, 첫 문장은 협상처럼 읽혀. 대신 네 쪽의 여유를 보여주는 게 훨씬 세게 닿아.' },
+    { re: /(가족|엄마|아빠|부모|형|누나|언니|오빠|친구)/, t: '두 사람 바깥의 사람이 등장했다는 건, 갈등이 애정의 문제가 아니라 경계의 문제였다는 뜻이야. 이 경우 “내가 네 편”이라는 말보다, 어디까지 같이 갈지 정하는 대화가 필요해.' },
+    { re: /(바쁘|야근|일이|회사|공부|시험)/, t: '바쁨이 반복해서 등장한다면, 그건 사랑이 줄어든 신호가 아니라 리듬이 어긋난 신호일 수 있어. “바쁘면 답장 말고” 한 줄이 관계를 오래 살려.' },
+    { re: /(싸웠|다퉜|말다툼|화가|짜증|언쟁)/, t: '싸움의 장면을 적었다는 건, 아직 그 대화가 끝나지 않았다는 뜻이야. 지금 필요한 건 그때 이긴 문장이 아니라, 다시 그 자리에 섰을 때 멈추는 규칙이야.' },
+    { re: /(미안|후회|내 탓|잘못|그때)/, t: '후회를 적는 사람은 대개 그때보다 다정해진 사람이야. 그 다정함은 상대에게 보내는 문장보다, 오늘의 너에게 먼저 써도 돼.' },
+    { re: /(보고 싶|그립|생각이 나|떠올|잊)/, t: '보고 싶다는 문장은 약함이 아니라 아직 마음이 살아 있다는 증거야. 다만 그 마음을 그대로 보내면 상대는 “답을 해야 한다”고 느껴. 온도만 남기고 문장은 가볍게.' }
+  ];
+  function noteRead(text){
+    for (var i = 0; i < NOTE_CLUES.length; i++){
+      if (NOTE_CLUES[i].re.test(text)) return NOTE_CLUES[i].t;
+    }
+    return '이 문장은 선택지보다 정확해. 숫자는 네가 고른 답에서 나왔지만, 이 한 줄은 네가 실제로 견딘 장면에서 나왔어. 리포트의 문장들보다 이 줄을 먼저 믿어도 좋아.';
+  }
+  function noteMoodLabel(text){
+    var k = (typeof detectMood === 'function') ? detectMood(text) : null;
+    for (var i = 0; i < MOODS.length; i++) if (MOODS[i].k === k) return MOODS[i].t;
+    return null;
+  }
+  function noteQuestion(rep, qid){
+    for (var i = 0; i < rep.qs.length; i++) if (rep.qs[i].id === qid) return rep.qs[i].q;
+    return '';
+  }
+  function notesSection(rep, ans){
+    var list = notesOf(ans);
+    if (!list.length) return '';
+    var picked = list.slice(0, 3);
+    var html = pp('답만으로는 담기지 않는 것들을 네가 직접 적어 줬어. 자유 서술 <b>' + list.length + '개</b>를 리포트의 숫자와 나란히 놓고 다시 읽어봤어.');
+    picked.forEach(function(n){
+      var cut = n.text.length > 150 ? n.text.slice(0, 150) + '…' : n.text;
+      var q = noteQuestion(rep, n.qid);
+      var mood = noteMoodLabel(n.text);
+      html += '<div class="quotebox"><p>「' + esc(cut) + '」</p><span>' + (q ? esc(q) : '자유 서술') + (mood ? ' · ' + mood + '의 온도' : '') + '</span></div>';
+      html += pp(noteRead(n.text));
+    });
+    html += pp('여기서 읽은 것은 정답이 아니야. 다만 네가 쓴 문장과 네가 고른 답이 같은 곳을 가리킬 때, 그 방향은 꽤 믿을 만해.');
+    return html;
+  }
 
   /* ---------------- 공통 문구 풀 ---------------- */
   var CONTACT_OPENERS = {
@@ -486,7 +545,7 @@
         '“정산할 게 하나 남아서. 금액은 네가 편한 대로.” — 돈 문제는 짧고 명확하게. 이걸 핑계로 감정을 얹지 마.',
         '“택배 받을 곳이 바뀌었어. 하나만 물어볼게.” — 실무적인 문장일수록 상대의 경계가 낮아져.'],
       hobby: ['“그때 같이 보던 그거, 새 시즌 나왔더라. 너는 봤어?” — 공통 취미는 “우리”를 직접 꺼내지 않고도 연결돼.',
-        '“강아지/고양이 근황 궁금해서. 한 장만 보내줄 수 있어?” — 반려동물은 상대가 거절하기 어려운 부드러운 창구야.',
+        '“그때 같이 다니던 산책길, 어제 다시 걸어봤어. 아직 그대로더라.” — 같은 동네의 풍경은 “우리”를 직접 꺼내지 않고도 자연스럽게 닿아.',
         '“네가 알려준 그 맛집, 결국 못 가봤어. 아직 영업해?” — 정보 요청은 답장 부담이 가장 적어.'],
       friend: ['“○○이 모임에 네 이름이 있던데, 나도 가도 될까?” — 지인을 직접 전달자로 쓰지 말고, 확인만 물어.',
         '“이번 주 모임에 네가 온다고 해서. 나는 조금 늦을 것 같아.” — 만남의 자리를 네가 만들지 않고, 자연스럽게 알리는 방식.',
@@ -531,7 +590,7 @@
         '“정산할 게 하나 남아서. 금액은 네가 편한 대로 말해줘.”',
         '“택배 주소가 바뀌었어. 하나만 확인하고 싶어.”'],
       hobby: ['“그때 같이 보던 그거, 새 시즌 나왔더라. 너는 봤어?”',
-        '“강아지 근황 궁금해서. 한 장만 보내줄 수 있어?”',
+        '“그때 같이 다니던 산책길, 어제 다시 걸어봤어. 아직 그대로더라.”',
         '“네가 알려준 그 맛집, 아직 영업해? 이번 주에 가보려고.”'],
       friend: ['“○○이 이번 주 모임에 네가 온다고 해서. 나도 가도 될까?”',
         '“공통 친구가 네 안부를 물었어. 잘 지낸다고만 전해도 될까?”',
@@ -798,7 +857,14 @@
   }
 
   function computeReport(rep, ans){
-    if (rep.id === 'mind') return reportMind(rep, ans);
-    if (rep.id === 'golden') return reportGolden(rep, ans);
-    return reportCause(rep, ans);
+    var out;
+    if (rep.id === 'mind') out = reportMind(rep, ans);
+    else if (rep.id === 'golden') out = reportGolden(rep, ans);
+    else out = reportCause(rep, ans);
+    var notes = notesOf(ans);
+    out.noteCount = notes.length;
+    if (notes.length){
+      out.sections.unshift({ em:'✍️', h:'네가 직접 남긴 문장에게', en:'Your Words', html: notesSection(rep, ans) });
+    }
+    return out;
   }

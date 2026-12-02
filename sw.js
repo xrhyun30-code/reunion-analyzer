@@ -1,10 +1,10 @@
-/* 재회 확률 & 카톡 온도 분석기 — 서비스 워커
+/* 여지 · 매일 밤 이별 — 서비스 워커
  * 앱 껍데기(index.html·아이콘)를 미리 캐시해서 비행기모드에서도 열리게 한다.
  * index.html 안에 로직·CSS가 모두 들어 있어서 index.html 하나만 있으면 앱이 동작한다.
  *
  * 내용을 수정해서 새로 배포할 때는 아래 VERSION 을 올려 주세요. (캐시가 새로 깔림)
  */
-var VERSION = '3.0.0';
+var VERSION = '4.0.0';
 var SHELL_CACHE = 'reunion-shell-v' + VERSION;
 var RUNTIME_CACHE = 'reunion-runtime-v' + VERSION;
 
@@ -18,7 +18,7 @@ var SHELL = [
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
   './icons/og-1200x630.png',
-  './assets/hero-luxury.jpg'
+  './assets/hero-yeoji.jpg'
 ];
 
 self.addEventListener('install', function (event) {

@@ -1,14 +1,14 @@
   /* =====================================================================
      화면 — 오늘 · 마음 · 서재 · 위자드 · 결과 · 오프닝
      ===================================================================== */
-  var HERO_SRC = 'assets/hero-luxury.jpg';
+  var HERO_SRC = 'assets/hero-yeoji.jpg';
 
   /* ---------------- 오늘: 인사 ---------------- */
   function renderHero(){
     $('#lunaGreet').textContent = timeGreet();
-    $('#lunaWho').textContent = 'LUNA · ' + prettyDate() + (now().getHours() >= 18 || now().getHours() < 6 ? ' · 밤' : '');
+    $('#lunaWho').textContent = 'YEOJI · ' + prettyDate() + (now().getHours() >= 18 || now().getHours() < 6 ? ' · 밤' : '');
     $('#dailyQuote').textContent = pick(QUOTES, rng(hashStr('q' + dayKey())));
-    $('#ynDate').textContent = prettyDate().toUpperCase();
+    $('#ynDate').textContent = prettyDate();
   }
   function daysSince(dateStr){
     var t = Date.parse(dateStr + 'T00:00:00');
@@ -25,12 +25,13 @@
     '이별 후 회복 곡선에서, 오늘이 작은 변곡점이 될 수 있어.'];
 
   function ynData(v){
-    var base = VERDICTS[v];
+    var base = VERIDCTS_SAFE(v);
     var r = rng(hashStr('ynd' + dayKey() + v));
     return { b: base.b, cls: base.cls, t: base.t, line: base.line,
       why: base.why.slice(0, 2).concat([pick(YN_EXTRA, r)]),
       do: base.do, bad: base.bad };
   }
+  function VERIDCTS_SAFE(v){ return VERDICTS[v] || VERDICTS.wait; }
   function ynCardHTML(d){
     return '<div class="verdict">' +
       '<span class="vbadge ' + d.cls + '">' + d.b + '</span>' +
@@ -40,12 +41,12 @@
       '</div>';
   }
   function ynTailHTML(d){
-    return '<div class="vbox" style="margin-top:12px">' +
+    return '<div class="vbox" style="margin-top:14px">' +
       '<div><b>오늘의 미션</b><span>' + d.do + '</span></div>' +
       '<div><b>피할 것</b><span>' + d.bad + '</span></div>' +
       '</div>' +
-      '<div class="countdown">⏳ 다음 카드까지 <b id="cdText">--:--:--</b></div>' +
-      '<div class="btnrow" style="margin-top:10px"><button class="btn sm" type="button" id="shareYN">친구에게 이 카드 보내기</button></div>';
+      '<div class="countdown">다음 카드까지 <b id="cdText">--:--:--</b></div>' +
+      '<div class="btnrow" style="margin-top:12px"><button class="btn sm ghost" type="button" id="shareYN">친구에게 이 카드 보내기</button></div>';
   }
   function flipSwap(el, html, after){
     el.classList.add('out');
@@ -84,11 +85,11 @@
       act.innerHTML = ynTailHTML(d);
       startCountdown();
       var sb = $('#shareYN');
-      if (sb) sb.addEventListener('click', function(){ shareText('오늘의 연락 카드: ' + d.t + ' — 매일 밤 이별'); });
+      if (sb) sb.addEventListener('click', function(){ shareText('오늘의 연락 카드: ' + d.t + ' — 여지 · 매일 밤 이별'); });
     } else {
       zone.innerHTML = '<h2 class="ynq">오늘, 먼저<br>연락해도 될까?</h2>' +
         '<p class="ynsub">카드 한 장에 오늘의 답이 담겨 있어. 하루에 한 번만 열려.</p>';
-      act.innerHTML = '<button class="btn primary wide ynbtn" type="button" id="drawYN">🃏 오늘의 연락 카드 뽑기</button>' +
+      act.innerHTML = '<button class="btn primary wide ynbtn" type="button" id="drawYN">오늘의 연락 카드 뽑기</button>' +
         '<p class="note">뽑은 카드는 자정에 새로 열려. 지금은 저장해 두고 다시 볼 수 있어.</p>';
       $('#drawYN').addEventListener('click', drawYN);
     }
@@ -103,8 +104,8 @@
       $('#ynAction').innerHTML = ynTailHTML(d);
       startCountdown();
       var sb = $('#shareYN');
-      if (sb) sb.addEventListener('click', function(){ shareText('오늘의 연락 카드: ' + d.t + ' — 매일 밤 이별'); });
-      toast('오늘의 카드를 뽑았어 🌙');
+      if (sb) sb.addEventListener('click', function(){ shareText('오늘의 연락 카드: ' + d.t + ' — 여지 · 매일 밤 이별'); });
+      toast('오늘의 카드를 뽑았어');
     });
   }
 
@@ -141,7 +142,7 @@
           front.innerHTML = '<span class="em">' + a.em + '</span><span class="nm">' + a.name + '</span><span class="tp">' + a.tag + '</span>';
           card.classList.add('flip');
         } else {
-          front.innerHTML = '<span class="em">✦</span><span class="nm" style="opacity:.5">—</span>';
+          front.innerHTML = '<span class="em">✦</span><span class="nm" style="opacity:.45">—</span>';
           card.classList.add('flip', 'dim');
         }
       });
@@ -166,7 +167,7 @@
         var front = card.querySelector('[data-front="' + i + '"]');
         var a = ARCH[ai];
         if (i === chosen) front.innerHTML = '<span class="em">' + a.em + '</span><span class="nm">' + a.name + '</span><span class="tp">' + a.tag + '</span>';
-        else front.innerHTML = '<span class="em">✦</span><span class="nm" style="opacity:.5">—</span>';
+        else front.innerHTML = '<span class="em">✦</span><span class="nm" style="opacity:.45">—</span>';
         card.classList.add('flip');
         if (i !== chosen) card.classList.add('dim');
       });
@@ -265,24 +266,24 @@
       });
     });
   }
-  function sendLuna(){
+  function sendYeoji(){
     var ta = $('#diaryText');
     var text = (ta.value || '').trim();
-    if (text.length < 4){ toast('한 줄만 더 써 줘. 루나가 읽을 수 있게.'); ta.focus(); return; }
+    if (text.length < 4){ toast('한 줄만 더 써 줘. 여지가 읽을 수 있게.'); ta.focus(); return; }
     var detected = detectMood(text);
     var mood = detected || moodSel;
     var reply = buildLetter(text, mood);
     saveLetter(text, mood, reply);
     var out = $('#letterOut');
     out.innerHTML = '<div class="letter">' +
-      '<div class="lh"><span>LUNA · 답장</span><span>' + fmtWhen(Date.now()) + '</span></div>' +
+      '<div class="lh"><span>YEOJI · 답장</span><span>' + fmtWhen(Date.now()) + '</span></div>' +
       '<div class="body">' + esc(reply) + '</div>' +
-      '<div class="sig">— 루나가</div>' +
-      '<div class="btnrow" style="margin-top:14px">' +
-      '<button class="btn sm" type="button" id="copyLetter">답장 복사</button>' +
+      '<div class="sig">— 여지</div>' +
+      '<div class="btnrow" style="margin-top:16px">' +
+      '<button class="btn sm ghost" type="button" id="copyLetter">답장 복사</button>' +
       '<button class="btn sm ghost" type="button" id="againLetter">한 줄 더 쓰기</button>' +
       '</div></div>';
-    $('#copyLetter').addEventListener('click', function(){ copyText(reply, '답장을 복사했어 ✓'); });
+    $('#copyLetter').addEventListener('click', function(){ copyText(reply, '답장을 복사했어'); });
     $('#againLetter').addEventListener('click', function(){
       ta.value = ''; $('#diaryCount').textContent = '0/400';
       ta.focus(); window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -291,16 +292,16 @@
     $('#diaryCount').textContent = '0/400';
     renderPast();
     out.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    toast('루나가 답장을 썼어 💌');
+    toast('여지가 답장을 썼어');
   }
 
   /* ---------------- 서재: 전자책 ---------------- */
-  function bookHTML(b, compact){
+  function bookHTML(b){
     return '<div class="book" data-book="' + b.id + '">' +
       '<div class="cover" style="background:linear-gradient(150deg,' + b.c1 + ',' + b.c2 + ')">' + b.em + '</div>' +
       '<div class="bt"><h4>' + b.title + '</h4><p>' + b.desc + '</p>' +
       '<div class="brow"><span class="pr">' + won(b.pr) + '</span>' +
-      '<button class="btn sm" type="button" data-toc="' + b.id + '">미리보기</button>' +
+      '<button class="btn sm ghost" type="button" data-toc="' + b.id + '">미리보기</button>' +
       '<button class="btn sm primary" type="button" data-buy="' + b.id + '">구매</button></div>' +
       '<div class="toc"><ul>' + b.toc.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul></div>' +
       '</div></div>';
@@ -323,50 +324,72 @@
   }
   function buySheet(id){
     if (id === 'set'){
-      openSheet('<h3 id="sheetTitle">📦 재회 전자책 4권 세트</h3>' +
-        '<p class="sh-sub">개별 22,600원 → 세트 <b style="color:var(--gold2)">21,600원</b>. 결제하면 PDF 4권을 한 번에 받아.</p>' +
+      openSheet('<h3 id="sheetTitle">재회 전자책 4권 세트</h3>' +
+        '<p class="sh-sub">개별 22,600원 → 세트 <b style="color:var(--ink)">21,600원</b>. 결제하면 PDF 4권을 한 번에 받아.</p>' +
         '<ul class="inc"><li>01 이별 직후 공백기 연락 타이밍</li><li>02 첫 선톡 오프닝 30선 · 읽씹 돌파</li>' +
         '<li>03 카톡 온도 & 답장 공식 · 만남 성사</li><li>04 프사 · 인스타 스토리 · 재결합 유지</li></ul>' +
         (CONFIG.ebookUrl
           ? '<a class="btn primary wide" href="' + CONFIG.ebookUrl + '" target="_blank" rel="noopener">세트 구매하러 가기</a>'
-          : '<button class="btn primary wide" type="button" data-soon="1">구매 링크 준비 중</button>') +
+          : '<button class="btn wide" type="button" data-soon="1">구매 링크 준비 중</button>') +
         '<button class="btn ghost wide" type="button" style="margin-top:8px" data-close="1">닫기</button>');
     } else {
       var b = null;
       BOOKS.forEach(function(x){ if (x.id === id) b = x; });
       if (!b) return;
       openSheet('<h3 id="sheetTitle">' + b.title + '</h3>' +
-        '<p class="sh-sub">' + b.desc + ' · <b style="color:var(--gold2)">' + won(b.pr) + '</b></p>' +
+        '<p class="sh-sub">' + b.desc + ' · <b style="color:var(--ink)">' + won(b.pr) + '</b></p>' +
         '<ul class="inc">' + b.toc.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>' +
         (CONFIG.ebookUrl
           ? '<a class="btn primary wide" href="' + CONFIG.ebookUrl + '" target="_blank" rel="noopener">구매하러 가기</a>'
-          : '<button class="btn primary wide" type="button" data-soon="1">구매 링크 준비 중</button>') +
+          : '<button class="btn wide" type="button" data-soon="1">구매 링크 준비 중</button>') +
         '<button class="btn ghost wide" type="button" style="margin-top:8px" data-close="1">닫기</button>');
     }
+  }
+
+  /* ---------------- 여지의 다른 방 (커뮤니티 · 새로운 만남) ---------------- */
+  function communitySheet(k){
+    var c = COMMUNITY[k];
+    if (!c) return;
+    var box = lsGet('mnmb.v4.notify') || {};
+    var on = !!box[k];
+    openSheet('<h3 id="sheetTitle">' + c.kicker + '</h3>' +
+      '<p class="killer">' + c.killer + '</p>' +
+      '<p class="sh-sub">' + c.body + '</p>' +
+      '<p class="note" style="margin-bottom:16px">' + c.note + '</p>' +
+      (on
+        ? '<button class="btn wide" type="button" disabled>알림 신청 완료 · 기다릴게</button>'
+        : '<button class="btn primary wide" type="button" data-notify="' + k + '">오픈 알림 신청하기</button>') +
+      '<button class="btn ghost wide" type="button" style="margin-top:8px" data-close="1">닫기</button>');
   }
 
   /* ---------------- 서재: 리포트 카드 ---------------- */
   function reportState(id){
     var st = lsGet('mnmb.v3.rep.' + id);
-    if (!st || typeof st !== 'object') st = { answers:{}, step:0, done:false, at:0 };
+    if (!st || typeof st !== 'object') st = { answers:{}, notes:{}, step:0, done:false, at:0 };
     if (!st.answers) st.answers = {};
+    if (!st.notes) st.notes = {};
     return st;
   }
   function saveReportState(id, st){ lsSet('mnmb.v3.rep.' + id, st); }
+  function answeredCount(rep, ans){
+    var n = 0;
+    rep.qs.forEach(function(q){ if (ans && ans[q.id]) n++; });
+    return n;
+  }
 
   function renderReports(){
     $('#reportList').innerHTML = REPORTS.map(function(rep){
       var st = reportState(rep.id);
-      var done = st.done && Object.keys(st.answers).length === rep.qs.length;
+      var done = !!st.done;
+      var started = Object.keys(st.answers || {}).length;
       return '<div class="repcard" role="button" tabindex="0" data-rep="' + rep.id + '">' +
         '<div class="rtop"><span class="rno">REPORT ' + rep.no + '</span>' +
         (done ? '<span class="rdone">완료</span>' : '') +
         '<span class="rq">' + rep.qs.length + '문항 · 약 ' + rep.mins + '분</span></div>' +
         '<div class="rbody"><h4><span class="em">' + rep.em + '</span>' + rep.title + '</h4>' +
         '<p class="rdesc">' + rep.desc + '</p>' +
-        '<div class="rfoot"><span class="rprice">' + won(rep.price) + '</span>' +
-        '<span class="rtime">' + (rep.id === 'mind' ? 6 : rep.id === 'golden' ? 7 : 7) + '개 심층 섹션</span>' +
-        '<span class="rgo">' + (done ? '리포트 열기' : Object.keys(st.answers).length ? '이어서 하기' : '시작하기') + ' →</span></div></div></div>';
+        '<div class="rfoot"><span class="badge-beta">' + BETA_LABEL + '</span>' +
+        '<span class="rgo">' + (done ? '리포트 열기' : started ? '이어서 하기' : '시작하기') + ' →</span></div></div></div>';
     }).join('');
     $$('#reportList [data-rep]').forEach(function(b){
       b.addEventListener('click', function(){ startReport(b.getAttribute('data-rep')); });
@@ -377,7 +400,7 @@
   }
 
   /* ---------------- 위자드 ---------------- */
-  var W = { rep:null, step:0, ans:{} };
+  var W = { rep:null, step:0, ans:{}, notes:{} };
   var wizEl = $('#wiz');
 
   function openWiz(){
@@ -390,17 +413,16 @@
     wizEl.classList.remove('on');
     wizEl.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    stopPreview();
   }
   function startReport(id){
     var rep = repById(id);
     if (!rep) return;
     var st = reportState(id);
-    if (st.done && Object.keys(st.answers).length === rep.qs.length){
-      showResult(rep, st.answers);
+    if (st.done){
+      showResult(rep, st.answers, st.notes);
       return;
     }
-    W.rep = rep; W.ans = st.answers || {};
+    W.rep = rep; W.ans = st.answers || {}; W.notes = st.notes || {};
     W.step = 0;
     while (W.step < rep.qs.length && W.ans[rep.qs[W.step].id]) W.step++;
     if (W.step >= rep.qs.length) W.step = 0;
@@ -412,15 +434,22 @@
     $('#wizFill').style.width = pct + '%';
     $('#wizStep').textContent = Math.min(step + 1, rep.qs.length) + ' / ' + rep.qs.length;
   }
+  function persist(){
+    var st = reportState(W.rep.id);
+    st.answers = W.ans; st.notes = W.notes; st.step = W.step; st.done = false;
+    saveReportState(W.rep.id, st);
+  }
   function renderQ(){
     var rep = W.rep, i = W.step, q = rep.qs[i];
     W.lock = false;
     W.keyMode = false;
-    $('#wizTitle').textContent = rep.em + ' ' + rep.short + ' · ' + rep.no + '번 리포트';
+    $('#wizTitle').textContent = rep.em + ' ' + rep.short + ' · REPORT ' + rep.no;
     progress(rep, i);
     var picked = W.ans[q.id];
-    var dots = rep.qs.map(function(_, k){
-      return '<i class="' + (k < i ? 'done' : '') + '"></i>';
+    var dots = rep.qs.map(function(qq, k){
+      var cls = '';
+      if (k < i) cls = W.ans[qq.id] ? 'done' : 'skip';
+      return '<i class="' + cls + '"></i>';
     }).join('');
     var html = '<p class="qq">QUESTION ' + (i + 1) + ' / ' + rep.qs.length + '</p>' +
       '<h2 class="qtitle">' + q.q + '</h2>' +
@@ -429,24 +458,31 @@
         return '<button class="qopt' + (picked === o.v ? ' on' : '') + '" type="button" data-v="' + o.v + '">' +
           '<span class="dot" aria-hidden="true"></span><span>' + o.l + '</span></button>';
       }).join('') + '</div>' +
+      '<div class="qnote">' +
+      '<label for="qNote">조금 더 설명하고 싶다면 <span>(선택)</span></label>' +
+      '<textarea id="qNote" maxlength="300" placeholder="예: 그날 있었던 일을 조금만 더 적어둘게요.">' + esc(W.notes[q.id] || '') + '</textarea>' +
+      '</div>' +
       '<div class="qprogline">' + dots + '</div>' +
       '<div class="wizfoot">' +
-      (i > 0 ? '<button class="btn ghost" type="button" id="qBack">← 이전</button>' : '') +
-      '<button class="btn primary" type="button" id="qNext"' + (picked ? '' : ' disabled') + '>' +
-      (i === rep.qs.length - 1 ? '리포트 보기' : '다음') + '</button>' +
+      (i > 0 ? '<button class="btn ghost" type="button" id="qBack">이전</button>' : '') +
+      '<button class="btn primary" type="button" id="qNext">' + (i === rep.qs.length - 1 ? '리포트 보기' : '다음') + '</button>' +
       '</div>' +
-      '<p class="wizhint">답은 이 기기에만 저장돼. 나중에 이어서 해도 돼.<span class="kbdhint"> · 키보드는 1~' + q.opts.length + '번으로도 골라</span></p>';
+      '<div class="skiprow"><button type="button" id="qSkip">이 질문 건너뛰기</button></div>' +
+      '<p class="wizhint">답과 메모는 이 기기에만 저장돼. 나중에 이어서 해도 돼.<span class="kbdhint"> · 키보드 1~' + q.opts.length + '번으로도 골라</span></p>';
     $('#wizBody').innerHTML = html;
     $('#wizScroll').scrollTop = 0;
+
+    var ta = $('#qNote');
+    if (ta) ta.addEventListener('input', function(){
+      W.notes[q.id] = ta.value;
+    });
 
     $$('#wizBody .qopt').forEach(function(b){
       b.addEventListener('click', function(){
         W.ans[q.id] = b.getAttribute('data-v');
         $$('#wizBody .qopt').forEach(function(x){ x.classList.remove('on'); });
         b.classList.add('on');
-        $('#qNext').disabled = false;
-        var st = reportState(rep.id);
-        st.answers = W.ans; st.step = i; st.done = false; saveReportState(rep.id, st);
+        persist();
         if (W.keyMode){
           W.keyMode = false;
           nextQ();
@@ -457,19 +493,31 @@
         setTimeout(function(){
           W.lock = false;
           if (wizEl.classList.contains('on') && W.step === i) nextQ();
-        }, 210);
+        }, 230);
       });
     });
     var nb = $('#qNext');
     if (nb) nb.addEventListener('click', nextQ);
     var bb = $('#qBack');
     if (bb) bb.addEventListener('click', function(){
+      grabNote();
       if (W.step > 0){ W.step--; renderQ(); }
     });
+    var sk = $('#qSkip');
+    if (sk) sk.addEventListener('click', function(){
+      grabNote();
+      if (W.step < rep.qs.length - 1){ W.step++; renderQ(); }
+      else finishReport();
+    });
+  }
+  function grabNote(){
+    var ta = $('#qNote');
+    if (ta && W.rep) W.notes[W.rep.qs[W.step].id] = ta.value;
   }
   function nextQ(){
     var rep = W.rep;
-    if (W.lock) return;
+    grabNote();
+    persist();
     if (W.step < rep.qs.length - 1){
       W.step++;
       renderQ();
@@ -479,126 +527,123 @@
   }
   function finishReport(){
     var rep = W.rep;
+    grabNote();
+    if (answeredCount(rep, W.ans) < 1){
+      toast('답을 하나도 안 골랐어. 한두 개만 골라도 충분해.');
+      W.step = 0;
+      renderQ();
+      return;
+    }
     var st = reportState(rep.id);
-    st.answers = W.ans; st.done = true; st.at = Date.now(); saveReportState(rep.id, st);
-    showResult(rep, st.answers);
+    st.answers = W.ans; st.notes = W.notes; st.done = true; st.at = Date.now();
+    saveReportState(rep.id, st);
+    showResult(rep, st.answers, st.notes);
     renderReports();
+    renderNoteLine();
   }
 
   /* ---------------- 결과 ---------------- */
-  var previewT = null, previewEnd = 0;
-  function stopPreview(){
-    if (previewT){ clearInterval(previewT); previewT = null; }
-    $$('#wizBody .lockwrap').forEach(function(z){ z.classList.remove('open'); });
-    $$('#wizBody .ptag').forEach(function(t){ t.classList.remove('show'); });
-  }
-  function startPreview(){
-    stopPreview();
-    var wraps = $$('#wizBody .lockwrap');
-    if (!wraps.length) return;
-    wraps.forEach(function(z){ z.classList.add('open'); });
-    $$('#wizBody .ptag').forEach(function(t){ t.classList.add('show'); });
-    var left = 15;
-    previewEnd = Date.now() + 15000;
-    toast('15초 체험 — 잠금을 잠깐 열어줄게');
-    var note = $('#previewNote');
-    if (!note){
-      var p = document.createElement('p');
-      p.id = 'previewNote';
-      p.className = 'note';
-      p.style.textAlign = 'center';
-      var box = $('#previewBox');
-      if (box) box.appendChild(p);
-    }
-    previewT = setInterval(function(){
-      left--;
-      var el = $('#previewNote');
-      if (el) el.textContent = '체험 ' + Math.max(0, left) + '초 남음 · 끝나면 다시 잠겨';
-      if (left <= 0){
-        stopPreview();
-        var e2 = $('#previewNote');
-        if (e2) e2.textContent = '체험 종료 — 2,900원으로 계속 볼 수 있어.';
-      }
-    }, 1000);
-  }
   function sectionHTML(s){
     return '<div class="repsec">' +
       '<div class="sh"><span class="em">' + s.em + '</span><b>' + s.h + '</b><span class="en">' + s.en + '</span></div>' +
-      '<div class="sb"><div class="lockwrap"><div class="secret">' + s.html + '</div>' +
-      '<button class="lockbtn" type="button" data-pay="1"><span class="ic">🔒</span><b>2,900원으로 열기</b><small>이 섹션은 리포트 결제 후 볼 수 있어</small></button>' +
-      '<span class="ptag">체험 중</span></div></div></div>';
+      '<div class="sb">' + s.html + '</div></div>';
   }
-  function resultHTML(rep, ans){
+  function notesCount(notes){
+    var n = 0;
+    for (var k in notes){ if (Object.prototype.hasOwnProperty.call(notes, k) && String(notes[k] || '').trim().length > 1) n++; }
+    return n;
+  }
+  function surveyState(){
+    var s = lsGet(SURVEY_KEY);
+    if (!s || typeof s !== 'object') s = {};
+    ['yes','mid','free'].forEach(function(k){ s[k] = (typeof s[k] === 'number') ? s[k] : 0; });
+    return s;
+  }
+  function survCountText(){
+    var s = surveyState();
+    var total = s.yes + s.mid + s.free;
+    if (s.mine){
+      return '네 반응: <b>' + surveyLabel(s.mine) + '</b> · 이 기기에 남은 반응 <b>' + total + '</b>건 (있어요 ' + s.yes + ' · 1,900원이면 ' + s.mid + ' · 무료면 좋아요 ' + s.free + ')';
+    }
+    if (!total) return '아직 이 기기에 남은 반응이 없어. 네가 첫 번째야.';
+    return '이 기기에 남은 반응 <b>' + total + '</b>건 · 있어요 ' + s.yes + ' · 1,900원이면 ' + s.mid + ' · 무료면 좋아요 ' + s.free;
+  }
+  function surveyLabel(k){
+    for (var i = 0; i < SURVEY_OPTS.length; i++) if (SURVEY_OPTS[i].k === k) return SURVEY_OPTS[i].l;
+    return '응답';
+  }
+  function surveyHTML(){
+    var s = surveyState();
+    return '<div class="survey" id="surveyBox">' +
+      '<span class="sk">Beta Test · 오늘의 후기</span>' +
+      '<h4>이 리포트, 정식 출시되면 2,900원 내고 볼 의향 있어?</h4>' +
+      '<p>한 번만 눌러줘. 다음 버전을 만들지 정하는 데 그대로 쓸게.</p>' +
+      '<div class="survbtns">' + SURVEY_OPTS.map(function(o){
+        return '<button type="button" data-survey="' + o.k + '" class="' + (s.mine === o.k ? 'on' : '') + '">' + o.l + '</button>';
+      }).join('') + '</div>' +
+      '<p class="survcount" id="survCount">' + survCountText() + '</p>' +
+      '</div>';
+  }
+  function bindSurvey(){
+    $$('#surveyBox [data-survey]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var k = b.getAttribute('data-survey');
+        var s = surveyState();
+        if (s.mine && s.mine !== k) s[s.mine] = Math.max(0, s[s.mine] - 1);
+        if (s.mine !== k) s[k] = s[k] + 1;
+        s.mine = k;
+        lsSet(SURVEY_KEY, s);
+        $$('#surveyBox [data-survey]').forEach(function(x){ x.classList.toggle('on', x === b); });
+        var c = $('#survCount');
+        if (c) c.innerHTML = survCountText();
+        toast('고마워. 반응 남겼어 🤍');
+      });
+    });
+  }
+  function resultHTML(rep, ans, notes){
     var res = computeReport(rep, ans);
-    var cardCount = rep.id === 'mind' ? 6 : rep.id === 'golden' ? 7 : 7;
+    var nc = notesCount(notes);
     var html = '<div class="rephero">' +
-      '<div class="rk">REPORT ' + rep.no + ' · ' + rep.qs.length + '문항 분석 완료</div>' +
+      '<div class="rk">REPORT ' + rep.no + ' · ' + rep.qs.length + '문항 · 베타 무료 오픈</div>' +
       '<h2>' + rep.em + ' ' + rep.title + '</h2>' +
       '<div class="scorebox"><span class="big">' + res.score + '</span>' +
       '<span class="cap"><b>' + (rep.id === 'mind' ? '미련 잔존도' : rep.id === 'golden' ? '골든타임 적합도' : '유지 가능성') + '</b>/ 100</span></div>' +
       '<span class="bandchip">' + res.band.t + '</span>' +
       '<p class="line">' + res.line + '</p>' +
+      '<p class="betaline">정가 2,900원 · 베타 기간 무료 공개' + (nc ? ' · 자유 서술 ' + nc + '개 반영' : '') + '</p>' +
       '</div>' +
-      '<div class="riskcard"><b>⚠ 지금 가장 위험한 포인트</b><h4>' + res.risk.t + '</h4><p>' + res.risk.body + '</p></div>' +
-      '<div class="paysum"><h4>' + rep.em + ' 전체 리포트 <span class="pr">' + won(rep.price) + '</span></h4>' +
-      '<p>' + cardCount + '개 심층 섹션 · 너의 48문항 답에 맞춰 쓴 해석. 아래 잠긴 섹션을 전부 열어.</p>' +
-      '<div class="btnrow"><button class="btn primary" type="button" id="buyThis">' + won(rep.price) + '으로 전체 열기</button>' +
-      '<button class="btn ghost" type="button" id="previewThis">15초 체험</button></div>' +
-      '<div id="previewBox"></div></div>' +
+      '<div class="riskcard"><b>지금 가장 위험한 포인트</b><h4>' + res.risk.t + '</h4><p>' + res.risk.body + '</p></div>' +
       res.sections.map(sectionHTML).join('') +
+      surveyHTML() +
       '<div class="repfoot"><div class="btnrow">' +
       '<button class="btn ghost" type="button" id="againRep">답 바꿔서 다시 하기</button>' +
       '<button class="btn ghost" type="button" id="closeRep">서재로 돌아가기</button>' +
-      '</div><p class="note">이 리포트는 네가 고른 답을 심리 패턴 모델에 대입한 해석이야. 정답은 아니지만, 밤에 혼자 정리하기엔 충분히 구체적일 거야.</p></div>';
+      '</div><p class="note">이 리포트는 네가 고른 답과 직접 적은 문장을 심리 패턴 모델에 대입한 해석이야. 정답은 아니지만, 밤에 혼자 정리하기엔 충분히 구체적일 거야.</p></div>';
     return { html: html, res: res };
   }
-  function showResult(rep, ans){
+  function showResult(rep, ans, notes){
     W.rep = rep;
-    var out = resultHTML(rep, ans);
+    var out = resultHTML(rep, ans, notes);
     $('#wizTitle').textContent = rep.em + ' 리포트 결과';
     $('#wizFill').style.width = '100%';
     $('#wizStep').textContent = '완료';
     $('#wizBody').innerHTML = out.html;
     $('#wizScroll').scrollTop = 0;
     openWiz();
-    var buy = $('#buyThis');
-    if (buy) buy.addEventListener('click', function(){ paySheet(rep); });
-    var pv = $('#previewThis');
-    if (pv) pv.addEventListener('click', startPreview);
-    $$('#wizBody [data-pay]').forEach(function(b){
-      b.addEventListener('click', function(){ paySheet(rep); });
-    });
+    bindSurvey();
     var ag = $('#againRep');
     if (ag) ag.addEventListener('click', function(){
-      var st = { answers:{}, step:0, done:false, at:0 };
+      var st = { answers:{}, notes:{}, step:0, done:false, at:0 };
       saveReportState(rep.id, st);
-      W.ans = {}; W.step = 0;
+      W.ans = {}; W.notes = {}; W.step = 0;
       renderQ();
       renderReports();
     });
     var cl = $('#closeRep');
-    if (cl) cl.addEventListener('click', closeWiz);
-  }
-  function paySheet(rep){
-    var cardCount = rep.id === 'mind' ? 6 : 7;
-    openSheet('<h3 id="sheetTitle">' + rep.em + ' 리포트 ' + rep.no + ' · ' + won(rep.price) + '</h3>' +
-      '<p class="sh-sub">' + rep.title + '<br>너의 ' + rep.qs.length + '문항 답으로 만든 ' + cardCount + '개 심층 섹션.</p>' +
-      '<ul class="inc">' +
-      '<li>핵심 점수 · 한 줄 요약 · 가장 위험한 포인트</li>' +
-      '<li>' + (rep.id === 'mind' ? '머릿속 감정 비율 5가지 + 해설' : rep.id === 'golden' ? '골든타임 캘린더 D+0~21' : '반복 갈등의 진짜 구조') + '</li>' +
-      '<li>' + (rep.id === 'mind' ? '밤에 떠올리는 기억 타임라인' : rep.id === 'golden' ? '답장 패턴 예측 + 첫 문구 3종' : '서운함 5단계 곡선') + '</li>' +
-      '<li>' + (rep.id === 'mind' ? '연락 시 속마음 3단계 시뮬레이션' : rep.id === 'golden' ? '7일 시나리오 D-1~D+6' : '놓친 신호 3 + 지친 지점') + '</li>' +
-      '<li>' + (rep.id === 'mind' ? '금지 행동 3 vs 심리 역전 전략 3' : rep.id === 'golden' ? '자연스러운 연락 명분 3' : '재회 후 3주 유지 루틴') + '</li>' +
-      '<li>' + (rep.id === 'mind' ? '맞춤 첫 연락 문구 3종 + 발송 타이밍' : rep.id === 'golden' ? '내 상태 진단 + 그 사람의 하루' : '다투기 직전 4문장 스크립트') + '</li>' +
-      '</ul>' +
-      (CONFIG.reportUrl
-        ? '<a class="btn primary wide" href="' + CONFIG.reportUrl + '" target="_blank" rel="noopener">' + won(rep.price) + ' 결제하고 열기</a>'
-        : '<button class="btn primary wide" type="button" data-soon="1">' + won(rep.price) + ' 결제 연결 준비 중</button>') +
-      '<button class="btn ghost wide" type="button" style="margin-top:8px" id="sheetPreview">15초 체험으로 먼저 보기</button>' +
-      '<button class="btn ghost wide" type="button" style="margin-top:8px" data-close="1">닫기</button>' +
-      '<p class="note" style="text-align:center">결제 연결 전이야. 그동안은 15초 체험으로 잠금을 열어볼 수 있어.</p>');
-    var sp = $('#sheetPreview');
-    if (sp) sp.addEventListener('click', function(){ closeSheet(); startPreview(); });
+    if (cl) cl.addEventListener('click', function(){ closeWiz(); showTab('books'); });
+    $$('#wizBody [data-copy]').forEach(function(b){
+      b.addEventListener('click', function(){ copyText(b.getAttribute('data-copy'), '문구를 복사했어'); });
+    });
   }
 
   /* ---------------- 탭 · 공유 ---------------- */
@@ -617,6 +662,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
+  function renderNoteLine(){}
   $$('.tab').forEach(function(t){
     t.addEventListener('click', function(){ showTab(t.getAttribute('data-panel')); });
   });
@@ -624,19 +670,21 @@
     var g = e.target.closest('[data-goto]');
     if (g){ showTab(g.getAttribute('data-goto')); }
     var cp = e.target.closest('[data-copy]');
-    if (cp){ copyText(cp.getAttribute('data-copy'), '문구를 복사했어 ✓'); }
+    if (cp){ copyText(cp.getAttribute('data-copy'), '문구를 복사했어'); }
+    var cm = e.target.closest('[data-community]');
+    if (cm){ communitySheet(cm.getAttribute('data-community')); }
   });
 
   function shareText(text){
     var url = CONFIG.shareUrl;
     if (navigator.share){
-      navigator.share({ title:'매일 밤 이별', text: text, url: url }).catch(function(){});
+      navigator.share({ title:'여지 · 매일 밤 이별', text: text, url: url }).catch(function(){});
       return;
     }
-    copyText(text + '\n' + url, '공유 문구를 복사했어 ✓');
+    copyText(text + '\n' + url, '공유 문구를 복사했어');
   }
 
-  /* ---------------- 럭셔리 오프닝 ---------------- */
+  /* ---------------- 오프닝 ---------------- */
   var introEl = $('#intro'), introT = null, introClosed = false;
   function closeIntro(){
     if (introClosed || !introEl) return;
@@ -655,7 +703,7 @@
     introEl.addEventListener('click', function(e){ if (e.target === introEl) closeIntro(); });
     var hold = false;
     try{ hold = /[?&]intro=hold/.test(location.search); }catch(e){}
-    if (!hold) introT = setTimeout(closeIntro, 2800);
+    if (!hold) introT = setTimeout(closeIntro, 2400);
     else {
       var skip = introEl.querySelector('.iskip');
       if (skip && skip.parentNode) skip.parentNode.removeChild(skip);
@@ -674,14 +722,14 @@
     renderBooks();
     renderReports();
 
-    $('#sendLuna').addEventListener('click', sendLuna);
+    $('#sendYeoji').addEventListener('click', sendYeoji);
     $('#diaryText').addEventListener('input', function(){
       $('#diaryCount').textContent = this.value.length + '/400';
     });
 
     var shareBtn = $('#shareBtn');
     if (shareBtn) shareBtn.addEventListener('click', function(){
-      shareText('지금 그 사람 진짜 속마음 — 48문항 심층 리포트 & 오늘의 연속 카드');
+      shareText('여지 · 매일 밤 이별 — 지금 그 사람 진짜 속마음, 48문항 심층 리포트');
     });
 
     var wc = $('#wizClose');
@@ -700,7 +748,7 @@
         if (btns[idx]){ e.preventDefault(); W.keyMode = true; btns[idx].click(); }
       } else if (e.key === 'ArrowRight'){
         var nb2 = $('#qNext');
-        if (nb2 && !nb2.disabled){ e.preventDefault(); nb2.click(); }
+        if (nb2){ e.preventDefault(); nb2.click(); }
       } else if (e.key === 'ArrowLeft'){
         var bb2 = $('#qBack');
         if (bb2){ e.preventDefault(); bb2.click(); }
