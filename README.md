@@ -53,7 +53,8 @@
 | `scripts/build.py` | `_v3/` → `index.html` 빌드 |
 | `scripts/sync_miniapp.py` | 웹 전용 블록 제거 + 히어로 base64 인라인 → `miniapps/reunion-analyzer/index.html` |
 | `scripts/verify.py` | 메타·자원·manifest·아이콘·문법 + quickjs 가짜 DOM 48문항·자유 서술·수요조사 점검 |
-| `scripts/build_icons.py` · `scripts/set-site-url.py` | 아이콘·OG 재생성 / 배포 주소 반영 |
+| `scripts/build_yeoji_icons.py` | 일러스트에서 아이콘·OG(1200×630) 재생성 |
+| `scripts/build_icons.py` · `scripts/set-site-url.py` | v3 아이콘 생성기(레거시) / 배포 주소 반영 |
 | `promo/preview.html` | 390×844 폰 프레임 미리보기 (`?u=?tab=books` 처럼 전달) |
 
 ## 빌드 · 배포
