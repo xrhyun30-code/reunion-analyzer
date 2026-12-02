@@ -1,0 +1,1746 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF8F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1017" media="(prefers-color-scheme: dark)">
+<title>재회 확률 &amp; 카톡 온도 분석기 · 1분 무료 진단</title>
+<meta name="description" content="8문항 1분 진단으로 재회 가능성과 지금 단계를 확인하고, 상대 카톡 온도 읽기·바로 복붙할 답장 3종·공백기 타이머와 체크리스트까지 무료로. 설치 없이 홈 화면에 추가해 앱처럼 쓰는 웹앱.">
+<meta name="author" content="재회 분석기">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="./">
+
+<!-- ==== PWA: 홈 화면에 추가 (아이폰 사파리 / 안드로이드 크롬) ==== -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="재회분석">
+<meta name="application-name" content="재회분석">
+<meta name="format-detection" content="telephone=no">
+
+<!-- ==== 공유 미리보기 (카카오톡·인스타·X·슬랙) ==== -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="재회 확률 &amp; 카톡 온도 분석기">
+<meta property="og:title" content="재회 확률 &amp; 카톡 온도 분석기">
+<meta property="og:description" content="재회 가능성 1분 진단 · 상대 카톡 온도 읽기 · 바로 복붙할 답장 3종 · 공백기 타이머. 설치 없이 무료로.">
+<meta property="og:image" content="icons/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="재회 확률 &amp; 카톡 온도 분석기">
+<meta property="og:url" content="./">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="재회 확률 &amp; 카톡 온도 분석기">
+<meta name="twitter:description" content="재회 가능성 1분 진단 · 상대 카톡 온도 읽기 · 바로 복붙할 답장 3종 · 공백기 타이머.">
+<meta name="twitter:image" content="icons/og-1200x630.png">
+
+<!-- 한글 웹폰트: Pretendard (CDN, 실패하면 시스템 폰트로 자동 대체) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --bg:#FFF8F6;
+    --card:#FFFFFF;
+    --chip:#FFF2EE;
+    --line:rgba(27,33,64,.10);
+    --ink:#1B2033;
+    --ink2:#5B6175;
+    --ink3:#8C91A1;
+    --accent:#F2557D;
+    --accent2:#FD8A5E;
+    --navy:#1B2140;
+    --soft:#FFE9E4;
+    --glow1:rgba(255,160,130,.34);
+    --glow2:rgba(242,85,125,.16);
+    --shadow:0 12px 28px rgba(60,32,48,.08);
+    --shadow-sm:0 4px 14px rgba(60,32,48,.06);
+    --good:#2E9E77;
+    --warn:#C98418;
+    --bad:#D93F3F;
+    --blur:rgba(255,248,246,.88);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0F1017;
+      --card:#191B26;
+      --chip:#232633;
+      --line:rgba(255,255,255,.09);
+      --ink:#F3F4F9;
+      --ink2:#B4B9C9;
+      --ink3:#838A9B;
+      --accent:#FF7C95;
+      --accent2:#FF9C6F;
+      --navy:#0B0D16;
+      --soft:#2A2230;
+      --glow1:rgba(255,120,95,.13);
+      --glow2:rgba(242,85,125,.13);
+      --shadow:0 14px 32px rgba(0,0,0,.46);
+      --shadow-sm:0 6px 16px rgba(0,0,0,.34);
+      --good:#5CC79B;
+      --warn:#E7B25A;
+      --bad:#FF8A8A;
+      --blur:rgba(15,16,23,.9);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+    min-height:100vh;
+    padding-bottom:calc(24px + env(safe-area-inset-bottom));
+    line-height:1.55;
+    font-size:15px;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(900px 480px at 16% -10%, var(--glow1), transparent 62%),
+      radial-gradient(760px 420px at 96% 2%, var(--glow2), transparent 58%);
+  }
+  .shell{position:relative;z-index:1}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+  /* ---------- header ---------- */
+  .head{padding:26px 0 10px}
+  .brand{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--accent);text-transform:uppercase}
+  .brand span{color:var(--ink3);font-weight:600;letter-spacing:0}
+  h1{margin:8px 0 6px;font-size:26px;line-height:1.28;letter-spacing:-.03em;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(120deg,var(--accent2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{margin:0;color:var(--ink2);font-size:14px}
+  .lastchip{display:none;margin-top:10px;font-size:12.5px;color:var(--ink2);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+  .lastchip.on{display:inline-block}
+
+  /* ---------- tabs ---------- */
+  .tabbar{position:sticky;top:0;z-index:20;background:var(--blur);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:8px 0 10px}
+  .tabs{display:flex;gap:5px;padding:5px;border-radius:17px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow-sm)}
+  .tab{flex:1 1 0;min-width:0;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:13px;font-weight:700;padding:10px 4px;border-radius:12px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tab small{display:block;font-size:10.5px;font-weight:600;color:var(--ink3);margin-top:1px;letter-spacing:0}
+  .tab.on{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;box-shadow:0 8px 18px rgba(242,85,125,.30)}
+  .tab.on small{color:rgba(255,255,255,.82)}
+
+  /* ---------- panels & cards ---------- */
+  .panel{display:none;padding-top:14px}
+  .split > .col + .col{margin-top:14px}
+  .panel.on{display:block;animation:fade .28s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow-sm)}
+  .card + .card{margin-top:12px}
+  .card h3,.card h4{margin:0}
+  .lead-note{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--ink2);background:var(--chip);border:1px dashed var(--line);border-radius:14px;padding:11px 13px;margin:0 0 12px}
+  .jump{margin-left:auto;flex:0 0 auto;font:inherit;font-size:11.5px;font-weight:800;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+
+  /* ---------- question cards ---------- */
+  .qcard{padding:15px 14px 14px}
+  .qhead{display:flex;align-items:flex-start;gap:10px;margin-bottom:11px}
+  .qnum{flex:0 0 auto;width:23px;height:23px;border-radius:8px;background:var(--soft);color:var(--accent);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .qhead h3{font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .qhead p{margin:1px 0 0;font-size:12px;color:var(--ink3)}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .opt{text-align:left;font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:13px;padding:9px 11px;display:flex;flex-direction:column;gap:1px;transition:border-color .18s,background .18s,transform .12s}
+  .opt:active{transform:scale(.985)}
+  .opt b{font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+  .opt span{font-size:11px;color:var(--ink3);line-height:1.35}
+  .opt.on{border-color:var(--accent);background:linear-gradient(160deg,rgba(253,138,94,.14),rgba(242,85,125,.14));box-shadow:inset 0 0 0 1px var(--accent)}
+  .opt.on b{color:var(--accent)}
+  .opt.on span{color:var(--ink2)}
+
+  /* ---------- result ---------- */
+  .result{position:relative;overflow:hidden}
+  .result > *{position:relative;z-index:1}
+  .result::after{content:"";position:absolute;right:-60px;top:-70px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(242,85,125,.16),transparent 70%);pointer-events:none;z-index:0}
+  .gaugerow{display:flex;align-items:center;gap:14px}
+  .gaugebox{position:relative;flex:0 0 auto;width:136px;height:136px}
+  .gaugebox svg{display:block;width:100%;height:100%}
+  .gauge-track{fill:none;stroke:var(--chip);stroke-width:12}
+  .gauge-fill{fill:none;stroke:url(#gg);stroke-width:12;stroke-linecap:round;transform:rotate(-90deg);transform-box:view-box;transform-origin:50% 50%;transition:stroke-dashoffset .7s cubic-bezier(.22,1,.36,1)}
+  .gnum{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+  .gnum > span{display:flex;align-items:baseline;justify-content:center}
+  .gnum b{font-size:33px;font-weight:800;letter-spacing:-.04em}
+  .gnum i{font-style:normal;font-size:13px;font-weight:700;color:var(--ink3);margin-left:1px}
+  .gnum small{font-size:10.5px;color:var(--ink3);margin-top:6px;letter-spacing:-.01em}
+  .gmeta{min-width:0;flex:1 1 auto}
+  .stage{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.02em;padding:5px 10px;border-radius:999px;margin-bottom:7px}
+  .stage.golden{background:rgba(255,122,89,.16);color:#D9471F}
+  .stage.cooling{background:rgba(72,124,220,.14);color:#2F5FAE}
+  .stage.caution{background:rgba(240,170,40,.18);color:#946410}
+  .stage.danger{background:rgba(220,70,70,.14);color:#B62A2A}
+  @media (prefers-color-scheme:dark){
+    .stage.golden{background:rgba(255,140,100,.18);color:#FFB394}
+    .stage.cooling{background:rgba(120,165,255,.16);color:#A8C4FF}
+    .stage.caution{background:rgba(255,190,90,.16);color:#FFD08F}
+    .stage.danger{background:rgba(255,110,110,.16);color:#FFA2A2}
+  }
+  .stageline{margin:0;font-size:13px;color:var(--ink2);line-height:1.5}
+  .sectitle{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;letter-spacing:-.01em;margin:18px 0 9px}
+  .two{display:grid;grid-template-columns:1fr;gap:9px}
+  .mini{border-radius:15px;padding:12px 13px;border:1px solid var(--line)}
+  .mini.do{background:linear-gradient(170deg,rgba(46,158,119,.10),transparent 70%)}
+  .mini.dont{background:linear-gradient(170deg,rgba(217,63,63,.09),transparent 70%)}
+  .mini h4{font-size:12.5px;font-weight:800;margin-bottom:6px;letter-spacing:-.01em}
+  .mini.do h4{color:var(--good)}
+  .mini.dont h4{color:var(--bad)}
+  .mini ul{margin:0;padding-left:15px}
+  .mini li{font-size:12.8px;color:var(--ink2);margin:4px 0;line-height:1.5}
+  .tpl{border:1px solid var(--line);border-radius:15px;padding:12px 13px;background:var(--chip);margin-top:8px;position:relative}
+  .tpl p{margin:0 0 9px;font-size:13.5px;line-height:1.6;color:var(--ink)}
+  .tpl .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .tpl .tag{font-size:10.5px;font-weight:800;color:var(--accent);letter-spacing:.02em}
+  .copybtn{border:1px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer;transition:background .18s,color .18s}
+  .copybtn:active{background:var(--soft);color:var(--accent)}
+  .tplnote{font-size:11.5px;color:var(--ink3);margin:2px 0 0}
+
+  /* ---------- tone tab ---------- */
+  .fieldlabel{display:block;font-size:12.5px;font-weight:800;color:var(--ink2);margin:0 0 7px}
+  textarea{width:100%;min-height:86px;resize:vertical;font:inherit;font-size:16px;line-height:1.55;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:12px;outline:none}
+  textarea:focus{border-color:var(--accent);background:var(--card)}
+  textarea::placeholder{color:var(--ink3)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .chip{font:inherit;font-size:12px;font-weight:600;color:var(--ink2);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer;white-space:nowrap}
+  .chip:active{border-color:var(--accent);color:var(--accent)}
+  .sgroup{margin-top:14px}
+  .srow{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .srow > span{flex:0 0 62px;font-size:11.5px;font-weight:700;color:var(--ink3)}
+  .seg{display:flex;gap:4px;flex:1 1 auto;flex-wrap:wrap}
+  .seg button{flex:1 1 auto;font:inherit;font-size:12px;font-weight:700;color:var(--ink2);background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:7px 8px;cursor:pointer;white-space:nowrap}
+  .seg button.on{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(242,85,125,.24)}
+
+  .temprow{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .temp{font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:var(--chip);color:var(--ink2);border:1px solid var(--line)}
+  .temp.warm{background:rgba(242,85,125,.14);color:var(--accent);border-color:transparent}
+  .temp.mid{background:rgba(201,132,24,.14);color:var(--warn);border-color:transparent}
+  .temp.cold{background:rgba(90,120,190,.14);color:#4C6DAE;border-color:transparent}
+  @media (prefers-color-scheme:dark){.temp.cold{color:#9FB8E8}}
+  .tonehead{margin:0;font-size:14px;font-weight:600;color:var(--ink);line-height:1.55}
+  .barlist{margin:16px 0 4px;display:grid;gap:9px}
+  .barrow{display:grid;grid-template-columns:52px 1fr 32px;align-items:center;gap:9px}
+  .barrow span{font-size:11.5px;font-weight:700;color:var(--ink3)}
+  .bar{height:8px;border-radius:99px;background:var(--chip);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;transition:width .55s cubic-bezier(.22,1,.36,1)}
+  .bar i.like{background:linear-gradient(90deg,#FFA06E,#F2557D)}
+  .bar i.dist{background:linear-gradient(90deg,#8FA8D8,#5D77B4)}
+  .bar i.guard{background:linear-gradient(90deg,#B79BE0,#8A63C4)}
+  .barrow b{font-size:12.5px;font-weight:800;text-align:right;color:var(--ink)}
+  .signals{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+  .sig{font-size:11px;font-weight:600;color:var(--ink2);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
+  .strategy{margin:13px 0 0;font-size:12.8px;color:var(--ink2);line-height:1.6;border-left:3px solid var(--accent);padding-left:11px}
+  .reply{border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:8px}
+  .reply .rhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+  .reply .rtype{font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:3px 8px;border-radius:999px}
+  .rtype.safe{background:rgba(46,158,119,.14);color:var(--good)}
+  .rtype.light{background:rgba(72,124,220,.13);color:#3D64AE}
+  .rtype.psy{background:rgba(138,99,196,.14);color:#7B57B5}
+  @media (prefers-color-scheme:dark){.rtype.light{color:#A6C0F5}.rtype.psy{color:#C9AEF0}}
+  .reply p{margin:0;font-size:13.5px;line-height:1.6}
+  .worst{border-color:rgba(217,63,63,.28);background:linear-gradient(175deg,rgba(217,63,63,.07),transparent 65%)}
+  .worst h4{color:var(--bad)}
+  .worsttext{margin:8px 0 6px;font-size:13.5px;line-height:1.6;text-decoration:line-through;text-decoration-color:rgba(217,63,63,.45)}
+  .why{margin:0;font-size:12px;color:var(--ink2);line-height:1.55}
+
+  /* ---------- timer tab ---------- */
+  input[type="date"]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:13px;padding:11px 12px;outline:none}
+  input[type="date"]:focus{border-color:var(--accent);background:var(--card)}
+  .dnum{display:flex;align-items:baseline;gap:2px;margin:6px 0 2px}
+  .dnum span{font-size:16px;font-weight:800;color:var(--accent)}
+  .dnum b{font-size:46px;font-weight:800;letter-spacing:-.045em;line-height:1}
+  .dnum em{font-style:normal;font-size:14px;font-weight:700;color:var(--ink3);margin-left:4px}
+  .daymsg{margin:2px 0 12px;font-size:13.5px;color:var(--ink2);line-height:1.55}
+  .range{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .rangeitem{font-size:11.5px;font-weight:700;color:var(--ink2);background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+  .rangeitem b{color:var(--accent)}
+  .prog{height:9px;border-radius:99px;background:var(--chip);overflow:hidden;margin-top:12px}
+  .prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FFB07C,#F2557D);transition:width .6s cubic-bezier(.22,1,.36,1)}
+  .empty{padding:10px 0 4px;color:var(--ink3);font-size:13px}
+  .checkhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+  .checkhead h4{font-size:14px}
+  .cnt{font-size:12px;font-weight:800;color:var(--accent)}
+  .chk{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:11px 2px;cursor:pointer}
+  .chk:last-of-type{border-bottom:0}
+  .chk .box{flex:0 0 auto;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;margin-top:1px;transition:background .18s,border-color .18s}
+  .chk.on .box{background:linear-gradient(135deg,var(--accent2),var(--accent));border-color:transparent}
+  .chk .ct{min-width:0;display:flex;flex-direction:column;gap:1px}
+  .chk .ct b{font-size:13.2px;font-weight:700;letter-spacing:-.01em;line-height:1.4}
+  .chk .ct em{font-style:normal;font-size:11.5px;color:var(--ink3);line-height:1.4}
+  .chk.on .ct b{color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--ink3)}
+
+  /* ---------- monetize + footer ---------- */
+  .promo{margin-top:16px;border-radius:20px;padding:16px;color:#fff;background:linear-gradient(135deg,#242A4E,#5B2540 55%,#9C3A4C);box-shadow:0 14px 30px rgba(27,25,50,.26);position:relative;overflow:hidden}
+  .promo::after{content:"💘";position:absolute;right:-6px;bottom:-16px;font-size:74px;opacity:.14;transform:rotate(12deg)}
+  .promo .ptag{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#FFC9B4;text-transform:uppercase;position:relative;z-index:1}
+  .promo h4{margin:6px 0 5px;font-size:15.5px;letter-spacing:-.02em;position:relative;z-index:1}
+  .promo p{margin:0;font-size:12px;color:rgba(255,255,255,.72);line-height:1.55;max-width:80%;position:relative;z-index:1}
+  .promo .prow{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;position:relative;z-index:1}
+  .pbtn{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;font-weight:800;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.12);color:#fff;text-decoration:none;cursor:pointer}
+  .pbtn.solid{background:#fff;color:#3A1B2A;border-color:#fff}
+  .pbtn:active{transform:scale(.98)}
+  .foot{padding:18px 2px 4px;color:var(--ink3);font-size:11px;line-height:1.6;text-align:center}
+  .foot b{color:var(--ink2)}
+
+  .toast{position:fixed;left:50%;transform:translate(-50%,14px);bottom:calc(26px + env(safe-area-inset-bottom));z-index:60;background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:86vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-color-scheme:dark){.toast{background:#EDEFF7;color:#14161F}}
+
+  .sheet{position:fixed;inset:0;z-index:70;display:none;align-items:flex-end;justify-content:center;background:rgba(10,10,20,.46);padding-bottom:env(safe-area-inset-bottom)}
+  .sheet.on{display:flex}
+  .sheetbox{width:100%;max-width:560px;background:var(--card);border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -12px 34px rgba(0,0,0,.28);animation:up .24s ease}
+  @keyframes up{from{transform:translateY(20px);opacity:.5}to{transform:none;opacity:1}}
+  .sheethead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+  .sheethead b{font-size:14px;letter-spacing:-.01em}
+  .sheethead button{border:0;background:var(--chip);color:var(--ink2);font:inherit;font-size:12px;font-weight:700;border-radius:999px;padding:7px 13px;cursor:pointer}
+  #sheetText{width:100%;height:33vh;min-height:130px;resize:none;font:inherit;font-size:15px;line-height:1.6;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:12px;user-select:text;-webkit-user-select:text}
+  .sheethint{margin:9px 0 0;font-size:11.5px;color:var(--ink3);text-align:center;line-height:1.5}
+  .sheethint b{color:var(--ink2)}
+
+  /* ---------- 웹 배포판: 공유 · 설치 ---------- */
+  .headtop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .sharebtn{flex:0 0 auto;font:inherit;font-size:11.5px;font-weight:800;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;box-shadow:var(--shadow-sm);margin-top:2px}
+  .sharebtn:active{transform:scale(.97)}
+  .promo .pbtn[hidden]{display:none}
+  .installbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:55;width:calc(100% - 24px);max-width:520px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:11px 12px;box-shadow:0 14px 34px rgba(40,20,32,.20)}
+  .installbar[hidden]{display:none}
+  .installbar .ic{position:relative;flex:0 0 auto;width:34px;height:34px;border-radius:9px;overflow:hidden;background:linear-gradient(140deg,var(--accent2),var(--accent))}
+  .installbar .ic img{display:block;width:100%;height:100%}
+  .installbar .ibt{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:1px}
+  .installbar .ibt b{font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+  .installbar .ibt span{font-size:11px;color:var(--ink3);line-height:1.35}
+  .installbar .ibbtns{flex:0 0 auto;display:flex;align-items:center;gap:6px}
+  .installbar button{font:inherit;font-size:11.5px;font-weight:800;border-radius:999px;padding:7px 11px;cursor:pointer;border:1px solid var(--line);background:var(--chip);color:var(--ink2)}
+  .installbar button.go{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border-color:transparent}
+  body.installon .toast{bottom:calc(104px + env(safe-area-inset-bottom))}
+  body.installon{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .foot p{margin:0 0 5px}
+  .foot a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line)}
+  .foot .copyright{margin-top:8px;opacity:.75}
+
+  @media (max-width:359px){
+    .opts{grid-template-columns:1fr}
+    h1{font-size:23px}
+    .tab{font-size:12px}
+  }
+  @media (min-width:820px){
+    .wrap{padding:0 28px}
+    .head{padding-top:34px}
+    h1{font-size:32px}
+    .split{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:20px;align-items:stretch}
+    .split > .col + .col{margin-top:0}
+    .split > .col > .card + .card{margin-top:12px}
+    .sticky{position:sticky;top:88px}
+    .two{grid-template-columns:1fr 1fr}
+    .card{padding:20px}
+    .qcard{padding:18px}
+    .gaugerow{gap:18px}
+    .gaugebox{width:150px;height:150px}
+    .gnum b{font-size:37px}
+    .promo{padding:20px}
+    .installbar{max-width:420px}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="wrap">
+    <header class="head">
+      <div class="headtop">
+        <div class="brand">💘 <span>Reunion Signal Lab</span></div>
+        <button class="sharebtn" type="button" id="headerShare" aria-label="이 앱 공유하기">🔗 공유</button>
+      </div>
+      <h1>재회 확률 &amp; <em>카톡 온도</em></h1>
+      <p class="sub">1분 진단 · 답장 추천 · 공백기 타이머</p>
+      <span class="lastchip" id="lastChip"></span>
+    </header>
+
+    <div class="tabbar">
+      <nav class="tabs" role="tablist" aria-label="기능 선택">
+        <button class="tab on" type="button" role="tab" aria-selected="true" data-panel="diagnosis">① 재회 확률<small>1분 진단</small></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-panel="tone">② 카톡 온도<small>답장 추천</small></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-panel="timer">③ 공백기<small>타이머·체크</small></button>
+      </nav>
+    </div>
+
+    <main>
+      <!-- ============ ① 진단 ============ -->
+      <section class="panel on" id="panel-diagnosis" role="tabpanel" aria-label="재회 확률 진단">
+        <div class="split">
+          <div class="col">
+            <p class="lead-note"><span>💡</span><span>항목을 고를 때마다 결과가 바로 갱신돼.</span><button class="jump" type="button" id="jumpResult">결과 보기 ↓</button></p>
+            <div id="diagForm"></div>
+          </div>
+          <div class="col">
+            <div class="sticky">
+              <div class="card result" id="diagResult">
+                <div class="gaugerow">
+                  <div class="gaugebox">
+                    <svg viewBox="0 0 160 160" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#FFB07C"/>
+                          <stop offset="100%" stop-color="#F2557D"/>
+                        </linearGradient>
+                      </defs>
+                      <circle class="gauge-track" cx="80" cy="80" r="66"></circle>
+                      <circle class="gauge-fill" id="gaugeFill" cx="80" cy="80" r="66"></circle>
+                    </svg>
+                    <div class="gnum"><span><b id="pctNum">0</b><i>%</i></span><small>재회 가능성</small></div>
+                  </div>
+                  <div class="gmeta">
+                    <span class="stage cooling" id="stageName">계산 중</span>
+                    <p class="stageline" id="stageLine">항목을 고르면 바로 나와요.</p>
+                  </div>
+                </div>
+
+                <div class="sectitle">🧭 지금 단계</div>
+                <div class="two">
+                  <div class="mini do">
+                    <h4>✅ 오늘 당장 할 일</h4>
+                    <ul id="doList"></ul>
+                  </div>
+                  <div class="mini dont">
+                    <h4>🚫 절대 금지</h4>
+                    <ul id="dontList"></ul>
+                  </div>
+                </div>
+
+                <div class="sectitle">💬 추천 첫 카톡 <span style="font-weight:600;color:var(--ink3);font-size:11.5px">2종 · 눌러서 복사</span></div>
+                <div id="tplList"></div>
+                <p class="tplnote" id="tplNote"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ② 카톡 온도 ============ -->
+      <section class="panel" id="panel-tone" role="tabpanel" aria-label="카톡 온도 분석">
+        <div class="split">
+          <div class="col">
+            <div class="card">
+              <label class="fieldlabel" for="toneText">상대가 보낸 최근 카톡</label>
+              <textarea id="toneText" placeholder="예) 요즘 바빠서 나중에 연락할게" autocomplete="off" spellcheck="false"></textarea>
+              <div class="chips" id="quickChips">
+                <button class="chip" type="button" data-ex="ㅇㅇ 알겠어">ㅇㅇ 알겠어</button>
+                <button class="chip" type="button" data-ex="요즘 바빠서 나중에">요즘 바빠서 나중에</button>
+                <button class="chip" type="button" data-ex="잘 지내?">잘 지내?</button>
+                <button class="chip" type="button" data-ex="왜 연락했어?">왜 연락했어?</button>
+              </div>
+              <div class="sgroup" id="styleForm"></div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="sticky">
+              <div class="card">
+                <div class="temprow">
+                  <span class="temp mid" id="tempBadge">미지근</span>
+                  <span style="font-size:11.5px;color:var(--ink3)">지금 대화 온도</span>
+                </div>
+                <p class="tonehead" id="toneHead">문장을 넣으면 상대 온도를 읽어 줄게.</p>
+                <div class="barlist">
+                  <div class="barrow"><span>호감도</span><div class="bar"><i class="like" id="barLike" style="width:0%"></i></div><b id="valLike">0</b></div>
+                  <div class="barrow"><span>거리감</span><div class="bar"><i class="dist" id="barDist" style="width:0%"></i></div><b id="valDist">0</b></div>
+                  <div class="barrow"><span>방어기제</span><div class="bar"><i class="guard" id="barGuard" style="width:0%"></i></div><b id="valGuard">0</b></div>
+                </div>
+                <div class="signals" id="signals"></div>
+                <p class="strategy" id="strategy"></p>
+              </div>
+              <div class="card">
+                <h4 style="font-size:13.5px;margin-bottom:2px">✍️ 바로 복붙할 답장 3</h4>
+                <div id="replyList"></div>
+              </div>
+              <div class="card worst">
+                <h4 style="font-size:13.5px">🚫 피해야 할 최악의 답장</h4>
+                <p class="worsttext" id="worstText"></p>
+                <p class="why" id="worstWhy"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ③ 공백기 ============ -->
+      <section class="panel" id="panel-timer" role="tabpanel" aria-label="공백기 타이머">
+        <div class="split">
+          <div class="col">
+            <div class="card">
+              <label class="fieldlabel" for="bDate">이별한 날</label>
+              <input type="date" id="bDate">
+              <div class="chips" style="margin-top:9px">
+                <button class="chip" type="button" data-day="0">오늘 이별했어</button>
+                <button class="chip" type="button" data-day="7">일주일 전</button>
+                <button class="chip" type="button" data-day="30">한 달 전</button>
+                <button class="chip" type="button" data-day="clear">지우기</button>
+              </div>
+              <div class="dnum"><span id="dPrefix">D+</span><b id="dayNum">—</b><em id="dayUnit">일째</em></div>
+              <p class="daymsg" id="dayMsg">이별한 날을 넣으면 오늘이 몇 일차인지, 첫 연락 적기가 언제인지 계산해 줄게.</p>
+              <div class="prog"><i id="dayBar" style="width:0%"></i></div>
+              <div class="range" id="dayRange"></div>
+            </div>
+            <div class="card">
+              <h4 style="font-size:13.5px;margin-bottom:6px">🕯️ 첫 연락까지 남은 마음가짐</h4>
+              <p class="why" id="mindNote">지금은 결과보다 리듬이에요. 하루에 한 번, 내 생활이 돌아가는 장면을 남겨 두면 그게 가장 강한 신호가 돼요.</p>
+            </div>
+          </div>
+          <div class="col">
+            <div class="sticky">
+              <div class="card">
+                <div class="checkhead">
+                  <h4>🧾 공백기 준비 체크리스트</h4>
+                  <span class="cnt" id="chkCount">0 / 0</span>
+                </div>
+                <div class="prog" style="margin:6px 0 10px"><i id="chkBar" style="width:0%"></i></div>
+                <div id="checkList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="promo">
+      <div class="ptag" id="promoTag">준비 중</div>
+      <h4 id="promoTitle">📘 상황별 재회 카톡 30선 템플릿집</h4>
+      <p id="promoDesc">지금 나온 진단·답장 멘트를 상황별로 30개 더 정리한 전자책이에요. 나오면 이 자리에서 바로 연결할게요.</p>
+      <div class="prow">
+        <button class="pbtn solid" type="button" id="copyResult">📋 현재 결과 복사</button>
+        <button class="pbtn" type="button" id="shareBtn">🔗 친구에게 공유</button>
+        <a class="pbtn" id="ebookBtn" href="#" hidden rel="noopener">전자책 보기</a>
+      </div>
+    </div>
+
+    <div class="foot">
+      <p>재미와 참고용 신호 해석이에요. 사람 마음은 숫자로 정해지지 않으니, <b>내 생활을 지키는 쪽</b>을 먼저 선택해 주세요.</p>
+      <p>입력한 내용은 <b>내 브라우저에만</b> 저장되고 서버로 보내지지 않아요.</p>
+      <p id="inquiryRow" hidden>문의 · 제안 <a id="inquiryLink" href="#"></a></p>
+      <p class="copyright">© 2026 재회 확률 &amp; 카톡 온도 분석기</p>
+    </div>
+  </div>
+</div>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheetbox">
+    <div class="sheethead">
+      <b>복사할 문장</b>
+      <button type="button" id="sheetClose">닫기</button>
+    </div>
+    <textarea id="sheetText" readonly></textarea>
+    <p class="sheethint">자동으로 선택해 뒀어. 문장을 길게 눌러 <b>복사</b>를 누르면 돼.</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="installbar" id="installBar" hidden>
+  <span class="ic"><img src="icons/icon-192.png" alt="" width="34" height="34"></span>
+  <div class="ibt">
+    <b id="ibTitle">홈 화면에 추가</b>
+    <span id="ibDesc">앱처럼 전체화면으로 열려요</span>
+  </div>
+  <div class="ibbtns">
+    <button class="go" type="button" id="installGo">추가</button>
+    <button type="button" id="installClose">닫기</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ===================== 배포 설정 (여기 두 줄만 고치면 된다) ===================== */
+  var CONFIG = {
+    // 전자책 판매 페이지 주소(포스타입·크몽·스마트스토어 등). 비우면 '준비 중'으로 표시.
+    ebookUrl: '',
+    // 문의·제안 링크 (예: 'mailto:...' 또는 오픈채팅 주소). 비우면 숨김.
+    inquiryUrl: '',
+    // 공유할 때 함께 나가는 한 줄 소개
+    shareText: '재회 확률 & 카톡 온도 분석기 — 1분 진단 · 답장 추천 · 공복기 타이머. 설치 없이 무료로 써 보세요.'
+  };
+
+  /* ===================== LOGIC (단일 계산 함수) ===================== */
+  var DIAG = [
+    {id:'q1', title:'이별 사유', sub:'가장 가까운 것 하나',
+     opts:[{v:'fight', t:'감정 싸움', e:'한 번 크게 터짐'},
+           {v:'wear', t:'서운함 누적', e:'연락·서운함이 쌓임'},
+           {v:'real', t:'현실·환경', e:'거리·진로·경제·집안'},
+           {v:'trust', t:'환승·잠수', e:'신뢰가 깨짐'}]},
+    {id:'q2', title:'지금 연락 상태', sub:'카톡 기준',
+     opts:[{v:'normal', t:'정상 대화', e:'답장 오고 대화 됨'},
+           {v:'short', t:'단답만 옴', e:'ㅇㅇ·네 정도'},
+           {v:'read', t:'읽씹·안읽씹', e:'읽고 답 없음'},
+           {v:'block', t:'차단', e:'카톡·SNS 차단'}]},
+    {id:'q3', title:'공백기', sub:'헤어진 지 얼마나',
+     opts:[{v:'w1', t:'1주 이내', e:'아직 뜨거움'},
+           {v:'w4', t:'2~4주', e:'가장 흔한 구간'},
+           {v:'m2', t:'1~2개월', e:'서서히 무뎌짐'},
+           {v:'long', t:'3개월 이상', e:'생활이 갈라짐'}]},
+    {id:'q4', title:'마지막 대화 온도', sub:'마지막 카톡·통화 기준',
+     opts:[{v:'melt', t:'화해 무드', e:'풀리는 분위기'},
+           {v:'flat', t:'담담함', e:'감정 없이 무난'},
+           {v:'cold', t:'서늘함', e:'거리 두는 말투'},
+           {v:'blast', t:'크게 싸움', e:'감정 폭발'}]},
+    {id:'q5', title:'이별을 말한 쪽', sub:'누가 먼저 꺼냈는지',
+     opts:[{v:'them', t:'상대가 통보', e:'마음 정리됨'},
+           {v:'me', t:'내가 통보', e:'내가 결정권'},
+           {v:'both', t:'서로 합의', e:'둘 다 지침'},
+           {v:'vague', t:'흐지부지', e:'결론 없는 이별'}]},
+    {id:'q6', title:'상대의 남은 흔적', sub:'SNS·프사·연락처',
+     opts:[{v:'same', t:'그대로 둠', e:'프사·게시물 유지'},
+           {v:'peek', t:'엿보는 중', e:'조회·좋아요 흔적'},
+           {v:'del', t:'전부 삭제', e:'사진·게시물 정리'},
+           {v:'new', t:'새 사람 언급', e:'다른 사람 존재'}]},
+    {id:'q7', title:'내 현재 멘탈', sub:'솔직하게',
+     opts:[{v:'calm', t:'침착해', e:'조절 가능'},
+           {v:'wobble', t:'하루 몇 번 흔들림', e:'참을 만함'},
+           {v:'urge', t:'연락 참기 힘듦', e:'손이 근질'},
+           {v:'spam', t:'이미 장문·연속', e:'보내버림'}]},
+    {id:'q8', title:'내가 원하는 결론', sub:'이 앱에서 원하는 것',
+     opts:[{v:'serious', t:'진지하게 재회', e:'다시 만나고 싶어'},
+           {v:'light', t:'가볍게 다시', e:'부담 없이'},
+           {v:'answer', t:'결론만 듣고 싶어', e:'확인하고 정리'},
+           {v:'move', t:'미련 정리', e:'마음 접고 싶어'}]}
+  ];
+
+  /* 아무것도 고르지 않았을 때 쓰는 중간값 기본 선택 */
+  var DEF = {q1:'wear', q2:'short', q3:'w4', q4:'flat', q5:'both', q6:'same', q7:'wobble', q8:'serious'};
+
+  var W = {
+    q1:{fight:8, wear:3, real:5, trust:-14},
+    q2:{normal:16, short:4, read:-11, block:-24},
+    q3:{w1:6, w4:12, m2:6, long:-8},
+    q4:{melt:12, flat:4, cold:-6, blast:-14},
+    q5:{them:-6, me:2, both:-2, vague:0},
+    q6:{same:8, peek:10, del:-8, new:-16},
+    q7:{calm:10, wobble:4, urge:-4, spam:-13},
+    q8:{serious:3, light:0, answer:-4, move:-2}
+  };
+
+  var STAGES = {
+    golden:{name:'골든타임', line:'감정이 가라앉고 창이 열린 구간이에요. 재촉 없이 가볍게 들어가면 통하는 때.'},
+    cooling:{name:'냉각기', line:'서로 숨 고르는 중이에요. 연락은 아끼고 내 루틴과 인상을 먼저 회복할 때.'},
+    caution:{name:'주의', line:'한 번의 실수가 판을 뒤집는 구간이에요. 연락 빈도와 길이를 상대에 맞추세요.'},
+    danger:{name:'고위험', line:'지금 연락은 역효과가 커요. 채널을 비우고 시간을 버는 게 가장 강한 카드예요.'}
+  };
+
+  var DO = {
+    block:'차단은 풀어달라고 하지 말고, 우회 연락(지인·부계정·DM)도 멈추세요. 지금은 내 이름이 다시 들릴 자리를 만드는 시간이에요.',
+    read:'읽씹은 "오면 좋고, 안 오면 넘긴다"로 두고 오늘은 연락하지 마세요. 다음 연락은 질문 없는 한 문장으로.',
+    short:'답장 길이를 상대와 똑같이 맞추세요. 한 줄 왔으면 한 줄, 두 줄이면 두 줄로.',
+    normal:'대화는 이어가되 하루 답장 2~3번으로 리듬을 낮추세요. 마지막 말은 내가 남기지 않는 쪽이 좋아요.'
+  };
+
+  var REASON_DO = {
+    fight:'그날 다툰 장면을 한 줄로 정리해 두세요. 다음 대화에선 "내가 세게 말한 부분"만 인정하면 충분해요.',
+    wear:'상대가 서운해했던 포인트 3개를 적어 보세요. 변명 없이 인정할 수 있는 것만 골라 두면 됩니다.',
+    real:'현실 문제 중 내가 이번 주에 실제로 바꿀 수 있는 것 1개를 처리하세요. 일정·거리·수입·집안 중에서요.',
+    trust:'해명은 한 번만, 짧게. 같은 말을 반복하지 않는 게 신뢰 회복에 더 가까워요.'
+  };
+
+  var TPL = {
+    fight:[
+      {tone:'부드럽게', text:'지난번엔 내가 말이 세게 나갔어. 그 부분은 미안하게 생각하고 있어. 길게 할 생각은 없고, 그냥 잘 지내는지 궁금했어.'},
+      {tone:'가볍게', text:'오늘 지나가다 우리 자주 가던 데가 보여서 생각났어. 밥은 잘 챙겨 먹고 다니지?'},
+      {tone:'정면으로', text:'그날 대화, 감정 빼고 보면 서로 오해한 부분이 있었던 것 같아. 시간 될 때 짧게 정리만 하고 싶어.'}
+    ],
+    wear:[
+      {tone:'부드럽게', text:'그동안 서운하게 한 것들, 이제야 무게가 느껴져. 변명하려는 게 아니라 미안하다는 말은 꼭 하고 싶었어.'},
+      {tone:'가볍게', text:'요즘 내가 뭘 놓쳤는지 정리해 봤어. 네가 서운해했던 것도. 짧게라도 얘기 들어줄 수 있을까?'},
+      {tone:'정면으로', text:'연락 자주 못 하고 지나간 것들, 내가 맞춰야 할 부분이 있었어. 그 얘기만 짧게 하고 싶어.'}
+    ],
+    real:[
+      {tone:'부드럽게', text:'지난번에 얘기한 그 문제, 내 쪽에서 정리할 방법이 생겼어. 결론부터 재촉할 생각은 없고, 바뀐 부분만 알려주고 싶었어.'},
+      {tone:'가볍게', text:'요즘 일 정리되면서 한 가지가 확실해졌어. 네 생각을 먼저 듣고 싶다는 거. 시간 될 때 얘기해줄래?'},
+      {tone:'정면으로', text:'환경 때문에 우리가 어려웠던 거, 나는 아직 포기 안 했어. 무리한 답은 필요 없고 네 생각만 들려줘.'}
+    ],
+    trust:[
+      {tone:'부드럽게', text:'연락 끊은 채로 두는 게 예의가 아니라고 생각해서 한 번만 전해. 변명하러 온 건 아니고, 잘 지내는지 궁금했어.'},
+      {tone:'가볍게', text:'잘 지내? 다른 뜻은 없고 그냥 안부 한 번 물어보고 싶었어.'},
+      {tone:'정면으로', text:'지난 일은 내가 정리할 부분이 있다고 생각해. 재촉하지 않을 테니, 받아줄 마음이 생기면 답 줘.'}
+    ]
+  };
+
+  function clamp(n, lo, hi){ return Math.max(lo, Math.min(hi, Math.round(n))); }
+
+  function stageOf(pct){
+    if(pct >= 75) return 'golden';
+    if(pct >= 58) return 'cooling';
+    if(pct >= 42) return 'caution';
+    return 'danger';
+  }
+
+  function aVal(ans, id){ return ans[id] || DEF[id]; }
+
+  function computeDiag(ans){
+    var sum = 0;
+    for(var i=0;i<DIAG.length;i++){
+      var q = DIAG[i];
+      var v = aVal(ans, q.id);
+      sum += (W[q.id] && W[q.id][v]) ? W[q.id][v] : 0;
+    }
+    var pct = 40 + sum * 0.66;
+    var st = aVal(ans, 'q2');
+    var gap = aVal(ans, 'q3');
+    if(st === 'block') pct = Math.min(pct, 30);
+    else if(st === 'read') pct = Math.min(pct, gap === 'long' ? 34 : 50);
+    if(aVal(ans, 'q7') === 'spam') pct = Math.min(pct, 44);
+    pct = clamp(pct, 8, 96);
+    return {pct:pct, stage:stageOf(pct), sum:sum};
+  }
+
+  function planFor(ans){
+    var s = aVal(ans, 'q2');
+    var r = aVal(ans, 'q1');
+    var m = aVal(ans, 'q7');
+    var dos = [DO[s]];
+    if(m === 'spam') dos.push('이미 보낸 장문은 지우지 말고 그대로 두세요. 오늘부터 "보내기 전 24시간 룰"만 지키면 됩니다.');
+    else if(m === 'urge') dos.push('연락하고 싶어질 때마다 메모에 먼저 쓰세요. 24시간 뒤에도 보내고 싶으면 그때 보냅니다.');
+    else if(m === 'calm') dos.push('멘탈이 잡혀 있는 게 지금 가장 큰 무기예요. 조급함 대신 타이밍을 아끼세요.');
+    else dos.push('하루 한 번, 내 생활이 돌아가는 장면을 남기세요. 사진 한 장이면 충분해요.');
+    dos.push(REASON_DO[r]);
+
+    var donts = [];
+    if(s === 'block') donts.push('부계정·번호 바꿔서 우회 연락하기');
+    donts.push('장문·연속 카톡, "왜 답장 안 해" 추궁');
+    donts.push('취했거나 새벽 감성일 때 연락하기');
+    if(s !== 'block') donts.push('지인에게 대신 전해 달라고 부탁하기');
+    var trace = aVal(ans, 'q6');
+    if(trace === 'peek' || trace === 'same') donts.push('의미심장한 글·노래·프사로 티내기');
+    if(trace === 'new') donts.push('새 사람 이야기로 질투 유발하기');
+
+    return {dos:dos.slice(0,3), donts:donts.slice(0,3)};
+  }
+
+  function templatesFor(ans){
+    var arr = TPL[aVal(ans, 'q1')];
+    var s = aVal(ans, 'q2');
+    function pick(tone){
+      for(var i=0;i<arr.length;i++){ if(arr[i].tone === tone) return arr[i]; }
+      return arr[0];
+    }
+    if(s === 'normal') return [pick('부드럽게'), pick('가볍게')];
+    if(s === 'short') return [pick('가볍게'), pick('부드럽게')];
+    if(s === 'read') return [pick('가볍게'), pick('정면으로')];
+    return [pick('부드럽게'), pick('가볍게')];
+  }
+
+  function offsetFor(ans){
+    var r = aVal(ans, 'q1');
+    var s = aVal(ans, 'q2');
+    var off = {fight:12, wear:24, real:18, trust:40}[r] || 18;
+    if(s === 'normal') off = Math.min(off, 10);
+    if(s === 'block') off = off + 10;
+    return off;
+  }
+
+  function dayInfo(dateStr, off){
+    if(!dateStr) return null;
+    var d = new Date(dateStr + 'T00:00:00');
+    if(isNaN(d.getTime())) return null;
+    var today = new Date();
+    today.setHours(0,0,0,0);
+    var days = Math.round((today.getTime() - d.getTime()) / 86400000);
+    var start = new Date(d.getTime() + off * 86400000);
+    var end = new Date(d.getTime() + (off + 10) * 86400000);
+    var msg, tone;
+    if(days < 0){ msg = '이별한 날짜가 오늘보다 뒤로 입력됐어. 날짜를 한 번만 확인해 줘.'; tone = 'wait'; }
+    else if(days < off){ msg = '아직 ' + (off - days) + '일 남았어. 지금 연락하면 각이 안 나와.'; tone = 'wait'; }
+    else if(days <= off + 10){ msg = '지금이 적기야. 한 번만, 짧게. 길게 쓰면 무거워져.'; tone = 'go'; }
+    else if(days <= off + 30){ msg = '적기를 ' + (days - off - 10) + '일 지났어. 명분을 새로 만들어서 들어가야 해.'; tone = 'late'; }
+    else { msg = '창이 꽤 지났어. 연락보다 내 소식이 먼저 도착하게 만드는 편이 좋아.'; tone = 'cold'; }
+    var pct = clamp(Math.max(0, days) / (off + 10) * 100, 0, 100);
+    return {days:days, off:off, start:start, end:end, msg:msg, tone:tone, pct:pct};
+  }
+
+  function fmtDate(d){ return (d.getMonth()+1) + '/' + d.getDate(); }
+
+  /* ---- 카톡 온도 분석 ---- */
+  var INTENT_BASE = {warm:24, hello:12, neutral:0, short:-8, avoid:-18, guard:-30, angry:-34};
+  var LEN_A = {word:-8, line:0, two:6, long:9};
+  var EMO_A = {none:-4, some:5, many:8};
+  var Q_A = {none:-6, some:6, often:9};
+  var SPD_A = {now:9, hours:3, day:-5, days:-12};
+  var G_BASE = {warm:-6, hello:2, neutral:6, short:12, avoid:30, guard:38, angry:26};
+
+  var REPLIES = {
+    avoid:{
+      safe:'알겠어, 바쁜 거 이해해. 정신없을 텐데 밥은 챙겨 먹고 다녀. 연락은 네가 편할 때 해줘.',
+      light:'ㅇㅋ 바쁜 사람은 어쩔 수 없지 😅 대신 다음에 시간 될 때 커피 한 잔 값은 네가 쏘는 걸로.',
+      psy:'응, 나도 요즘 정신없어서 마음이 편해. 바쁜 거 정리되면 연락해, 그때 얘기하자.',
+      worst:'바쁘다는 게 진짜야? 나는 항상 네 뒤인 것 같아. 언제까지 이럴 거야?',
+      why:'추궁 + 자기비하 조합은 회피형 상대에게 확신을 줘요. "역시 무겁다"는 결론만 남습니다.'
+    },
+    guard:{
+      safe:'특별한 이유는 없어. 그냥 잘 지내는지 궁금했어. 부담 주려는 거 아니니까 편하게 읽어줘.',
+      light:'별거 아니야ㅋㅋ 그냥 문득 생각나서. 신경 쓰지 말고 하던 일 마저 해.',
+      psy:'이유를 묻는 걸 보니 아예 남남은 아닌가 보네. 바쁘면 나중에 답 줘도 돼.',
+      worst:'그렇게 딱딱하게 말할 필요 있나? 우리 그런 사이였어?',
+      why:'방어기제를 정면으로 치면 상대는 "역시 위험한 사람"으로 분류하고 벽을 더 높여요.'
+    },
+    short:{
+      safe:'ㅇㅇ 고마워. 그럼 그렇게 할게.',
+      light:'ㅇㅋ 굿. 다음에 또 얘기하자~',
+      psy:'답 고마워. 바쁜 와중에 답 준 것만으로 충분해.',
+      worst:'그렇게 단답하면 나는 어떻게 해야 돼. 좀 더 신경 써줄 수는 없어?',
+      why:'짧은 답장에 감정을 얹으면 상대는 "또 시작이다"로 느껴요. 단답은 대개 감정이 아니라 에너지 문제예요.'
+    },
+    hello:{
+      safe:'응, 잘 지내. 요즘 어떻게 보내고 있어? 너도 별일 없지?',
+      light:'그럭저럭ㅋㅋ 너는? 요즘 뭐 하면서 지내는지 궁금하네.',
+      psy:'응, 덕분에 잘 지내. 오랜만에 물어봐 주니까 기분은 좋네. 요즘 뭐가 제일 재밌어?',
+      worst:'네가 궁금해서 미치겠어. 우리 다시 만나자.',
+      why:'먼저 온 안부에 바로 결론을 붙이면, 상대는 "역시 이 연락은 함정이었네"로 닫아버려요.'
+    },
+    warm:{
+      safe:'나도 그런 생각 하고 있었어. 무리하지 말고 천천히 얘기하자.',
+      light:'그 말 들으니까 나도 마음이 좀 풀리네. 고마워.',
+      psy:'그렇게 말해주니까 나도 솔직해지고 싶어. 근데 지금은 말보다 시간이 필요할 것 같아.',
+      worst:'그럼 우리 다시 만나자! 좋다고 해줘.',
+      why:'온기가 보일 때 결론을 밀면 상대는 후퇴해요. 지금은 한 발 물러서서 상대가 더 말하게 두는 게 이득이에요.'
+    },
+    angry:{
+      safe:'화난 거 당연해. 내가 잘못한 부분부터 얘기할게. 지금은 진정하고 나서 얘기하자.',
+      light:'미안, 내가 또 선 넘었네. 일단 숨 고르고 얘기하자.',
+      psy:'네 화가 이해돼. 근데 지금 말로는 서로만 상처받을 것 같아. 내일 저녁에 짧게 통화할까?',
+      worst:'나도 화났어. 너만 억울한 거 아니야.',
+      why:'맞불을 뜨면 감정 싸움만 한 번 더 재생돼요. 이별 사유가 감정 싸움이었다면 더 치명적입니다.'
+    },
+    neutral:{
+      safe:'응, 알겠어. 무리하지 말고 편할 때 답 줘.',
+      light:'ㅇㅋ 그렇게 하자. 고마워~',
+      psy:'네가 어떻게 생각하는지 궁금해. 나는 천천히 기다릴게.',
+      worst:'이 정도 답장이면 나한테 관심 없는 거지?',
+      why:'확대 해석으로 확인을 요구하면, 무난했던 대화가 갑자기 부담스러운 대화가 돼요.'
+    }
+  };
+
+  var HEAD = {
+    avoid:'지금은 "바쁘다"는 말 뒤에 거리 두기가 숨어 있는 답장이에요.',
+    guard:'정중하지만 선을 긋는 답장이에요. 이유를 캐물으면 벽만 높아져요.',
+    short:'에너지가 빠진 단답이에요. 감정이 아니라 여력의 문제일 가능성이 커요.',
+    hello:'상대가 먼저 문을 두드린 답장이에요. 이건 기회예요.',
+    warm:'온기가 남아 있는 답장이에요. 다만 지금은 속도보다 균형이 중요해요.',
+    angry:'감정이 올라온 답장이에요. 설명보다 인정이 먼저 필요한 상태예요.',
+    neutral:'무난하게 받아주는 답장이에요. 여기서 감정을 얹으면 무거워져요.'
+  };
+
+  var TIP = {
+    avoid:'회피형에게는 "기다릴게"보다 "나도 바빠"가 더 잘 먹혀요. 재촉 대신 다음 명분만 남기세요.',
+    guard:'경계형은 이유를 캐물을수록 벽을 세워요. 짧게 인정하고 물러나면 다음엔 상대가 먼저 열 확률이 올라갑니다.',
+    short:'단답엔 길이를 맞추고 질문은 하나만. 두 개부터는 부담으로 읽혀요.',
+    hello:'감정 고백 없이 가볍게 받고, 대화를 한 번 더 열 명분을 만드세요.',
+    warm:'지금은 호응만 하고 먼저 만남을 꺼내지 마세요. 상대가 한 발 더 나오게 두는 쪽이 이득이에요.',
+    angry:'지금은 진정이 먼저예요. 대화는 시간을 정해 짧게, 인정 → 사실 → 제안 순서로.',
+    neutral:'톤을 유지하는 게 답이에요. 갑자기 진지해지면 상대가 경계합니다.'
+  };
+
+  var TIER_STRAT = {
+    warm:'답장은 하되 먼저 만남을 꺼내지 마세요. 상대가 한 발 더 나오게 두는 쪽이 이득이에요.',
+    mid:'답장은 하되 질문은 하나만. 다음 대화로 이어질 명분을 남겨 두세요.',
+    cold:'답장 길이를 상대와 똑같이 맞추세요. 길게 쓰면 부담, 짧게 끊으면 서운함으로 읽혀요.'
+  };
+
+  function detectIntent(text){
+    var t = (text || '').trim();
+    if(!t) return 'neutral';
+    if(/나중에|바빠|바쁘|바쁜|시간 ?될 ?때|다음에|이따|정리되면|생각해 ?볼|여유/.test(t)) return 'avoid';
+    if(/왜|무슨 ?일|뭐 ?때문|연락 ?하지|하지 ?마|그만|필요 ?없|상관 ?없/.test(t)) return 'guard';
+    if(/짜증|화나|싫어|최악|실망|어이없|한심/.test(t)) return 'angry';
+    if(/보고 ?싶|그립|생각 ?났|미안|고마|좋았|행복했|사랑/.test(t)) return 'warm';
+    if(/잘 ?지내|잘지내|오랜만|어떻게 ?지내|별일 ?없/.test(t)) return 'hello';
+    if(/^(ㅇㅇ|응|어|넵|네|예|ㅎㅎ|ㅋㅋ|알겠|오케이|ok|굿)/i.test(t)) return 'short';
+    return 'neutral';
+  }
+
+  function analyzeTone(text, style){
+    var t = (text || '').trim();
+    var intent = detectIntent(t);
+    var len = t.length;
+    var hasQ = /[?？]/.test(t);
+    var hasEmo = /(ㅋㅋ|ㅎㅎ|ㅠ|❤|💕|😊|🥲|😭|👍|🔥|✨)/.test(t);
+    var formal = /(습니다|니다|세요|ㅂ니다)/.test(t);
+    var cold = /(그만|하지 ?마|필요 ?없|상관 ?없|됐어)/.test(t);
+
+    var ho = 50 + (INTENT_BASE[intent] || 0)
+      + (LEN_A[style.len] || 0) + (EMO_A[style.emoji] || 0)
+      + (Q_A[style.q] || 0) + (SPD_A[style.speed] || 0);
+    if(hasQ) ho += 4;
+    if(hasEmo) ho += 3;
+    if(formal) ho -= 2;
+    if(cold) ho -= 6;
+    if(len > 80) ho -= 2;
+    ho = clamp(ho, 4, 97);
+    if(!t) ho = 50;
+
+    var dist = 92 - ho * 0.78;
+    if(intent === 'short') dist += 8;
+    if(intent === 'guard') dist += 6;
+    if(style.len === 'long') dist -= 6;
+    dist = clamp(dist, 4, 96);
+    if(!t) dist = 55;
+
+    var guard = 26 + (G_BASE[intent] || 0);
+    if(style.q === 'none') guard += 6;
+    if(style.emoji === 'none') guard += 5;
+    if(style.speed === 'days') guard += 6;
+    if(formal) guard += 5;
+    if(cold) guard += 8;
+    if(style.len === 'long') guard -= 4;
+    guard = clamp(guard, 4, 96);
+    if(!t) guard = 50;
+
+    var tier = ho >= 62 ? 'warm' : (ho >= 38 ? 'mid' : 'cold');
+
+    var sig = [];
+    if(!t) sig.push('문장 없음');
+    if(t && len <= 6) sig.push('한 단어급 단답');
+    else if(t && len <= 20) sig.push('짧은 한 줄');
+    else if(t && len <= 60) sig.push('두세 줄');
+    else if(t) sig.push('장문');
+    if(t){
+      sig.push(hasQ ? '질문 있음' : '질문 없음');
+      sig.push(hasEmo ? '웃음·이모지' : '이모지 없음');
+      if(formal) sig.push('정중한 존댓말');
+      if(cold) sig.push('선 긋는 표현');
+      if(/나중에|바빠|바쁘|다음에|여유/.test(t)) sig.push('회피 표현');
+      if(/미안|고마|보고 ?싶/.test(t)) sig.push('온기 표현');
+    }
+
+    var r = REPLIES[intent] || REPLIES.neutral;
+    var head = t ? (HEAD[intent] + (tier === 'cold' ? ' 말은 최대한 아끼는 게 좋아요.' : ''))
+                 : '상대가 보낸 문장을 넣거나, 아래 예시를 눌러 보면 온도를 읽어 줄게.';
+    var strat = t ? (TIER_STRAT[tier] + ' ' + TIP[intent])
+                  : '문장을 넣으면 호감도·거리감·방어기제로 나눠서 읽어 줄게. 예시 버튼으로 먼저 감을 잡아도 돼.';
+    return {
+      intent:intent, ho:ho, dist:dist, guard:guard, tier:tier,
+      signals:sig,
+      headline: head,
+      strategy: strat,
+      replies:[
+        {type:'safe', label:'안전형', text:r.safe},
+        {type:'light', label:'가벼운형', text:r.light},
+        {type:'psy', label:'심리자극형', text:r.psy}
+      ],
+      worst:{text:r.worst, why:r.why}
+    };
+  }
+
+  /* ===================== UI ===================== */
+  var state = {
+    ans:{}, date:'', tone:{text:'', len:'line', emoji:'none', q:'none', speed:'hours'},
+    touched:false
+  };
+
+  var LS = {
+    get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set:function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+    del:function(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  };
+  var SS = {
+    get:function(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } },
+    set:function(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('toast');
+    if(!el) return;
+    el.textContent = msg;
+    el.classList.add('on');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('on'); }, 1900);
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.left = '0';
+    ta.style.bottom = '0';
+    ta.style.width = '2px';
+    ta.style.height = '2px';
+    ta.style.padding = '0';
+    ta.style.border = '0';
+    ta.style.opacity = '0.01';
+    ta.style.fontSize = '16px';
+    document.body.appendChild(ta);
+    var ok = false;
+    try{
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  /* 클립보드는 사용자 탭 안에서 동기적으로(execCommand) 먼저 시도하고,
+     막히면 Clipboard API, 그것도 안 되면 선택 가능한 시트를 연다. */
+  function copyText(text, label){
+    if(!text){ toast('복사할 내용이 없어요'); return; }
+    var okLabel = label || '복사했어요 ✓';
+    if(fallbackCopy(text)){ toast(okLabel); return; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(okLabel); }, function(){ openSheet(text); });
+      return;
+    }
+    openSheet(text);
+  }
+
+  /* ---------- 공유 (Web Share API → 안 되면 링크 복사) ---------- */
+  function shareLink(){ return String(location.href || '').split('#')[0]; }
+
+  function doShare(){
+    var url = shareLink();
+    var title = '재회 확률 & 카톡 온도 분석기';
+    var text = CONFIG.shareText;
+    if(navigator.share){
+      try{
+        navigator.share({title:title, text:text, url:url}).then(null, function(err){
+          if(err && err.name === 'AbortError') return;   // 사용자가 그냥 닫은 경우
+          copyText(text + '\n' + url, '공유 문구를 복사했어요. 붙여넣기 해 주세요 ✓');
+        });
+        return;
+      }catch(e){ /* 아래로 */ }
+    }
+    copyText(text + '\n' + url, '공유 문구를 복사했어요. 붙여넣기 해 주세요 ✓');
+  }
+
+  /* ---------- 홈 화면에 추가 ---------- */
+  var deferredPrompt = null;
+
+  function isStandalone(){
+    try{
+      if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+    }catch(e){}
+    try{ if(navigator.standalone === true) return true; }catch(e){}
+    return false;
+  }
+
+  function showInstallBar(mode){
+    var bar = $('installBar');
+    if(!bar || isStandalone()) return;
+    var t = $('ibTitle'), dsc = $('ibDesc'), go = $('installGo');
+    if(mode === 'ios'){
+      if(t) t.textContent = '홈 화면에 앱으로 추가';
+      if(dsc) dsc.textContent = '사파리 아래 공유 → 홈 화면에 추가';
+      if(go) go.textContent = '방법 보기';
+    }else{
+      if(t) t.textContent = '홈 화면에 추가';
+      if(dsc) dsc.textContent = '한 번 누르면 앱처럼 전체화면으로 열려요';
+      if(go) go.textContent = '추가';
+    }
+    bar.setAttribute('data-mode', mode);
+    bar.hidden = false;
+    document.body.classList.add('installon');
+  }
+
+  function hideInstallBar(remember){
+    var bar = $('installBar');
+    if(bar) bar.hidden = true;
+    document.body.classList.remove('installon');
+    if(remember) LS.set('reunion.installDismissed', '1');
+  }
+
+  function bindInstall(){
+    window.addEventListener('beforeinstallprompt', function(e){
+      try{ e.preventDefault(); }catch(err){}
+      deferredPrompt = e;
+      if(LS.get('reunion.installDismissed') !== '1') showInstallBar('prompt');
+    });
+    window.addEventListener('appinstalled', function(){
+      deferredPrompt = null;
+      hideInstallBar(false);
+      toast('홈 화면에 추가됐어요 🎉');
+    });
+
+    var go = $('installGo');
+    if(go) go.addEventListener('click', function(){
+      var bar = $('installBar');
+      var mode = bar ? bar.getAttribute('data-mode') : '';
+      if(deferredPrompt && deferredPrompt.prompt){
+        try{
+          deferredPrompt.prompt();
+          var choice = deferredPrompt.userChoice;
+          deferredPrompt = null;
+          if(choice && choice.then){ choice.then(function(){ hideInstallBar(true); }, function(){ hideInstallBar(true); }); }
+          else hideInstallBar(true);
+        }catch(e){ hideInstallBar(true); }
+        return;
+      }
+      toast(mode === 'ios' ? '사파리 아래 공유 → 홈 화면에 추가' : '브라우저 메뉴 → 홈 화면에 추가');
+    });
+
+    var close = $('installClose');
+    if(close) close.addEventListener('click', function(){ hideInstallBar(true); });
+
+    var ua = (navigator.userAgent || '');
+    var iOS = /iPhone|iPad|iPod/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+    if(iOS && !isStandalone() && LS.get('reunion.installDismissed') !== '1'){
+      setTimeout(function(){ showInstallBar('ios'); }, 2600);
+    }
+  }
+
+  /* ---------- 배포 설정 적용 ---------- */
+  function bindShare(){
+    var a = $('headerShare'), b = $('shareBtn');
+    if(a) a.addEventListener('click', doShare);
+    if(b) b.addEventListener('click', doShare);
+  }
+
+  function applyConfig(){
+    if(CONFIG.ebookUrl){
+      var ebook = $('ebookBtn');
+      if(ebook){
+        ebook.href = CONFIG.ebookUrl;
+        ebook.hidden = false;
+        ebook.textContent = '📘 전자책 보기';
+      }
+      var tag = $('promoTag'), dsc = $('promoDesc');
+      if(tag) tag.textContent = '전자책';
+      if(dsc) dsc.textContent = '지금 나온 진단·답장 멘트를 상황별로 30개 더 정리한 템플릿집이에요.';
+    }
+    if(CONFIG.inquiryUrl){
+      var row = $('inquiryRow'), link = $('inquiryLink');
+      if(row && link){
+        link.href = CONFIG.inquiryUrl;
+        link.textContent = CONFIG.inquiryUrl.indexOf('mailto:') === 0 ? CONFIG.inquiryUrl.slice(7) : '여기로';
+        row.hidden = false;
+      }
+    }
+  }
+
+  function openSheet(text){
+    var s = $('sheet');
+    if(!s){ toast('문장을 길게 눌러 복사해 주세요'); return; }
+    $('sheetText').value = text;
+    s.classList.add('on');
+    s.setAttribute('aria-hidden','false');
+    setTimeout(function(){
+      var t = $('sheetText');
+      try{ t.focus(); t.select(); }catch(e){}
+    }, 60);
+  }
+
+  function closeSheet(){
+    var s = $('sheet');
+    if(!s) return;
+    s.classList.remove('on');
+    s.setAttribute('aria-hidden','true');
+  }
+
+  /* ---------- 진단 ---------- */
+  function ansVal(q){ return state.ans[q.id] || DEF[q.id] || q.opts[0].v; }
+
+  function buildDiagForm(){
+    var form = $('diagForm');
+    form.textContent = '';
+    DIAG.forEach(function(q, idx){
+      var card = document.createElement('div');
+      card.className = 'card qcard';
+
+      var head = document.createElement('div');
+      head.className = 'qhead';
+      var num = document.createElement('span');
+      num.className = 'qnum';
+      num.textContent = String(idx + 1);
+      var hwrap = document.createElement('div');
+      var h3 = document.createElement('h3');
+      h3.textContent = q.title;
+      var p = document.createElement('p');
+      p.textContent = q.sub || '';
+      hwrap.appendChild(h3);
+      hwrap.appendChild(p);
+      head.appendChild(num);
+      head.appendChild(hwrap);
+
+      var grid = document.createElement('div');
+      grid.className = 'opts';
+      q.opts.forEach(function(o){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt';
+        var on = ansVal(q) === o.v;
+        if(on) b.classList.add('on');
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        var bt = document.createElement('b');
+        bt.textContent = o.t;
+        b.appendChild(bt);
+        if(o.e){ var sp = document.createElement('span'); sp.textContent = o.e; b.appendChild(sp); }
+        b.addEventListener('click', function(){
+          state.ans[q.id] = o.v;
+          LS.set('reunion.diag.' + q.id, o.v);
+          state.touched = true;
+          var kids = grid.querySelectorAll('.opt');
+          for(var i=0;i<kids.length;i++){
+            kids[i].classList.remove('on');
+            kids[i].setAttribute('aria-pressed','false');
+          }
+          b.classList.add('on');
+          b.setAttribute('aria-pressed','true');
+          refreshDiag(true);
+          refreshTimer();
+        });
+        grid.appendChild(b);
+      });
+
+      card.appendChild(head);
+      card.appendChild(grid);
+      form.appendChild(card);
+    });
+  }
+
+  function refreshDiag(save){
+    var res = computeDiag(state.ans);
+    var S = STAGES[res.stage];
+    $('pctNum').textContent = String(res.pct);
+    $('stageName').textContent = S.name;
+    $('stageName').className = 'stage ' + res.stage;
+    $('stageLine').textContent = S.line;
+
+    var fill = $('gaugeFill');
+    if(fill){
+      var C = 2 * Math.PI * 66;
+      fill.style.strokeDasharray = String(C);
+      fill.style.strokeDashoffset = String(C * (1 - res.pct / 100));
+    }
+
+    var plan = planFor(state.ans);
+    var doList = $('doList');
+    var dontList = $('dontList');
+    doList.textContent = '';
+    dontList.textContent = '';
+    plan.dos.forEach(function(x){ var li = document.createElement('li'); li.textContent = x; doList.appendChild(li); });
+    plan.donts.forEach(function(x){ var li = document.createElement('li'); li.textContent = x; dontList.appendChild(li); });
+
+    var tplList = $('tplList');
+    tplList.textContent = '';
+    var tpls = templatesFor(state.ans);
+    tpls.forEach(function(tp){
+      var box = document.createElement('div');
+      box.className = 'tpl';
+      var p = document.createElement('p');
+      p.textContent = tp.text;
+      var row = document.createElement('div');
+      row.className = 'row';
+      var tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = tp.tone;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copybtn';
+      btn.textContent = '복사';
+      btn.addEventListener('click', function(){ copyText(tp.text, '첫 카톡 멘트를 복사했어요 ✓'); });
+      row.appendChild(tag);
+      row.appendChild(btn);
+      box.appendChild(p);
+      box.appendChild(row);
+      tplList.appendChild(box);
+    });
+
+    var st = aVal(state.ans, 'q2');
+    var note = '';
+    if(st === 'block') note = '차단이 풀린 뒤에 보낼 문장이야. 지금은 보내지 말고, 풀리면 위 문장 하나만.';
+    else if(st === 'read') note = '지금 보내면 읽씹이 반복될 확률이 높아. 적기를 확인하고 한 번만 보내.';
+    else if(res.stage === 'golden') note = '지금이 창이 열린 구간이야. 첫 문장만 보내고, 답이 오면 그때 한 마디 더.';
+    else note = '보내기 전에 한 번만 읽어봐. 문장이 길어지면 지우고 짧은 쪽을 골라.';
+    $('tplNote').textContent = note;
+
+    if(save){
+      LS.set('reunion.result.pct', String(res.pct));
+      LS.set('reunion.result.stage', res.stage);
+      LS.set('reunion.result.at', String(Date.now()));
+    }
+    renderLastChip();
+  }
+
+  function renderLastChip(){
+    var chip = $('lastChip');
+    if(!chip) return;
+    var pct = LS.get('reunion.result.pct');
+    var stage = LS.get('reunion.result.stage');
+    var at = LS.get('reunion.result.at');
+    if(!pct || !stage || !STAGES[stage]){ chip.classList.remove('on'); return; }
+    var when = '';
+    if(at){
+      var d = new Date(Number(at));
+      if(!isNaN(d.getTime())){
+        when = ' · ' + String(d.getMonth()+1).padStart(2,'0') + '/' + String(d.getDate()).padStart(2,'0') + ' ' +
+          String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+      }
+    }
+    chip.textContent = '지난 진단 ' + pct + '% · ' + STAGES[stage].name + when;
+    chip.classList.add('on');
+  }
+
+  /* ---------- 카톡 온도 ---------- */
+  var TONE_STYLE = [
+    {id:'len', label:'답장 길이', opts:[{v:'word',t:'한 단어'},{v:'line',t:'한 줄'},{v:'two',t:'두세 줄'},{v:'long',t:'길게'}]},
+    {id:'emoji', label:'ㅋㅋ·이모지', opts:[{v:'none',t:'없음'},{v:'some',t:'가끔'},{v:'often',t:'자주'}]},
+    {id:'q', label:'질문', opts:[{v:'none',t:'없음'},{v:'some',t:'가끔'},{v:'often',t:'자주'}]},
+    {id:'speed', label:'답장 속도', opts:[{v:'now',t:'바로'},{v:'hours',t:'몇 시간'},{v:'day',t:'하루'},{v:'days',t:'며칠'}]}
+  ];
+
+  function buildStyleForm(){
+    var form = $('styleForm');
+    form.textContent = '';
+    TONE_STYLE.forEach(function(g){
+      var wrap = document.createElement('div');
+      wrap.className = 'sgroup';
+      var row = document.createElement('div');
+      row.className = 'srow';
+      var lab = document.createElement('span');
+      lab.textContent = g.label;
+      var seg = document.createElement('div');
+      seg.className = 'seg';
+      g.opts.forEach(function(o){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = o.t;
+        if(state.tone[g.id] === o.v) b.classList.add('on');
+        b.setAttribute('aria-pressed', state.tone[g.id] === o.v ? 'true' : 'false');
+        b.addEventListener('click', function(){
+          state.tone[g.id] = o.v;
+          LS.set('reunion.tone.' + g.id, o.v);
+          var kids = seg.querySelectorAll('button');
+          for(var i=0;i<kids.length;i++){
+            kids[i].classList.remove('on');
+            kids[i].setAttribute('aria-pressed','false');
+          }
+          b.classList.add('on');
+          b.setAttribute('aria-pressed','true');
+          refreshTone();
+        });
+        seg.appendChild(b);
+      });
+      row.appendChild(lab);
+      row.appendChild(seg);
+      wrap.appendChild(row);
+      form.appendChild(wrap);
+    });
+  }
+
+  var toneSaveTimer = null;
+  function bindToneText(){
+    var area = $('toneText');
+    area.value = state.tone.text || '';
+    area.addEventListener('input', function(){
+      state.tone.text = area.value;
+      if(toneSaveTimer) clearTimeout(toneSaveTimer);
+      toneSaveTimer = setTimeout(function(){ LS.set('reunion.tone.text', area.value); }, 400);
+      refreshTone();
+    });
+    var chips = document.getElementById('quickChips');
+    var btns = chips.querySelectorAll('.chip');
+    for(var i=0;i<btns.length;i++){
+      (function(b){
+        b.addEventListener('click', function(){
+          var ex = b.getAttribute('data-ex') || '';
+          state.tone.text = ex;
+          area.value = ex;
+          LS.set('reunion.tone.text', ex);
+          refreshTone();
+        });
+      })(btns[i]);
+    }
+  }
+
+  function tempOf(ho){ return ho >= 62 ? 'warm' : (ho >= 38 ? 'mid' : 'cold'); }
+
+  function refreshTone(){
+    var r = analyzeTone(state.tone.text, state.tone);
+    var tp = tempOf(r.ho);
+    var badge = $('tempBadge');
+    badge.className = 'temp ' + tp;
+    badge.textContent = tp === 'warm' ? '따뜻함' : (tp === 'mid' ? '미지근' : '차가움');
+
+    $('toneHead').textContent = r.headline;
+    $('barLike').style.width = r.ho + '%';
+    $('barDist').style.width = r.dist + '%';
+    $('barGuard').style.width = r.guard + '%';
+    $('valLike').textContent = String(r.ho);
+    $('valDist').textContent = String(r.dist);
+    $('valGuard').textContent = String(r.guard);
+
+    var sigWrap = $('signals');
+    sigWrap.textContent = '';
+    r.signals.forEach(function(s){
+      var sp = document.createElement('span');
+      sp.className = 'sig';
+      sp.textContent = s;
+      sigWrap.appendChild(sp);
+    });
+
+    $('strategy').textContent = r.strategy;
+
+    var list = $('replyList');
+    list.textContent = '';
+    r.replies.forEach(function(rep){
+      var box = document.createElement('div');
+      box.className = 'reply';
+      var head = document.createElement('div');
+      head.className = 'rhead';
+      var tag = document.createElement('span');
+      tag.className = 'rtype ' + rep.type;
+      tag.textContent = rep.label;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copybtn';
+      btn.textContent = '복사';
+      btn.addEventListener('click', function(){ copyText(rep.text, rep.label + ' 답장을 복사했어요 ✓'); });
+      head.appendChild(tag);
+      head.appendChild(btn);
+      var p = document.createElement('p');
+      p.textContent = rep.text;
+      box.appendChild(head);
+      box.appendChild(p);
+      list.appendChild(box);
+    });
+
+    $('worstText').textContent = '“' + r.worst.text + '”';
+    $('worstWhy').textContent = r.worst.why;
+  }
+
+  /* ---------- 타이머 ---------- */
+  function renderDate(){
+    var inp = $('bDate');
+    if(inp) inp.value = state.date || '';
+  }
+
+  function refreshTimer(){
+    var info = dayInfo(state.date, offsetFor(state.ans));
+    var dayNum = $('dayNum');
+    var prefix = $('dPrefix');
+    var unit = $('dayUnit');
+    var msg = $('dayMsg');
+    var bar = $('dayBar');
+    var range = $('dayRange');
+
+    if(!info){
+      prefix.textContent = 'D+';
+      dayNum.textContent = '—';
+      unit.textContent = '일째';
+      msg.textContent = '이별한 날을 넣으면 오늘이 몇 일차인지, 첫 연락 적기가 언제인지 계산해 줄게.';
+      bar.style.width = '0%';
+      range.textContent = '';
+      $('mindNote').textContent = '지금은 결과보다 리듬이에요. 하루에 한 번, 내 생활이 돌아가는 장면을 남겨 두면 그게 가장 강한 신호가 돼요.';
+      return;
+    }
+
+    if(info.days < 0){
+      prefix.textContent = 'D-';
+      dayNum.textContent = String(Math.abs(info.days));
+      unit.textContent = '일 남음';
+    } else {
+      prefix.textContent = 'D+';
+      dayNum.textContent = String(info.days);
+      unit.textContent = '일째';
+    }
+    msg.textContent = info.msg;
+    bar.style.width = info.pct + '%';
+
+    range.textContent = '';
+    var a = document.createElement('span');
+    a.className = 'rangeitem';
+    a.innerHTML = '첫 연락 적기 <b>D+' + info.off + ' ~ D+' + (info.off + 10) + '</b>';
+    var b = document.createElement('span');
+    b.className = 'rangeitem';
+    b.innerHTML = '날짜로는 <b>' + fmtDate(info.start) + ' ~ ' + fmtDate(info.end) + '</b>';
+    range.appendChild(a);
+    range.appendChild(b);
+
+    var mind = {
+      wait:'아직은 채우는 시간이야. 연락 대신 잠·밥·일 세 가지를 먼저 채워. 그게 얼굴과 말투로 먼저 나와.',
+      go:'지금은 보내도 되는 구간이야. 대신 한 번만. 답이 없으면 두 번째는 최소 일주일 뒤에.',
+      late:'조금 늦었어. 사과나 미련을 길게 늘어놓기보다, 새 명분 하나를 만들어서 짧게 들어가.',
+      cold:'시간이 많이 지났어. 연락보다 내 근황이 상대 눈에 먼저 들어오게 만드는 쪽이 효율적이야.'
+    };
+    $('mindNote').textContent = mind[info.tone] || mind.wait;
+  }
+
+  function bindDate(){
+    var inp = $('bDate');
+    inp.addEventListener('change', function(){
+      state.date = inp.value || '';
+      if(state.date) LS.set('reunion.breakupDate', state.date);
+      else LS.del('reunion.breakupDate');
+      refreshTimer();
+    });
+    var chips = document.querySelectorAll('[data-day]');
+    for(var i=0;i<chips.length;i++){
+      (function(b){
+        b.addEventListener('click', function(){
+          var v = b.getAttribute('data-day');
+          if(v === 'clear'){
+            state.date = '';
+            LS.del('reunion.breakupDate');
+          } else {
+            var n = Number(v) || 0;
+            var d = new Date();
+            d.setHours(0,0,0,0);
+            d.setDate(d.getDate() - n);
+            var mm = String(d.getMonth()+1).padStart(2,'0');
+            var dd = String(d.getDate()).padStart(2,'0');
+            state.date = d.getFullYear() + '-' + mm + '-' + dd;
+            LS.set('reunion.breakupDate', state.date);
+          }
+          renderDate();
+          refreshTimer();
+        });
+      })(chips[i]);
+    }
+  }
+
+  /* ---------- 체크리스트 ---------- */
+  var CHECKS = [
+    {id:'c1', t:'감정적 장문 카톡 참기', d:'보내고 싶으면 메모에 먼저 쓰고 24시간 뒤에 결정'},
+    {id:'c2', t:'프사·상태메시지로 티내지 않기', d:'바꾸고 싶어도 일주일은 그대로 두기'},
+    {id:'c3', t:'상대 SNS 염탐 끊기', d:'스토리 몰래보기 흔적도 남지 않게'},
+    {id:'c4', t:'일상 루틴 회복 인증', d:'운동·공부·일 중 하나, 하루 한 장'},
+    {id:'c5', t:'밤 11시 이후 폰 멀리 두기', d:'술김·새벽 연락이 제일 위험'},
+    {id:'c6', t:'지인에게 대신 전해달라 하지 않기', d:'소문은 왜곡돼서 돌아옴'},
+    {id:'c7', t:'재회 후 첫 대화 3문장 연습', d:'인정 → 근황 → 가벼운 질문 순서'},
+    {id:'c8', t:'내가 원하는 결론 한 문장 정리', d:'다시 만나고 싶은지, 정리하고 싶은지'},
+    {id:'c9', t:'첫 연락 멘트 하나 저장해 두기', d:'위 진단 탭의 추천 멘트를 복사해 두기'},
+    {id:'c10', t:'3일 연속 잘 먹고 잘 자기', d:'얼굴과 말투가 먼저 달라짐'},
+    {id:'c11', t:'새 취미·모임 하나 시작', d:'주 1회, 사람 만나는 걸로'},
+    {id:'c12', t:'진단 숫자 붙들고 있지 않기', d:'숫자는 참고, 결과는 행동이 만듦'}
+  ];
+
+  function buildChecks(){
+    var wrap = $('checkList');
+    wrap.textContent = '';
+    CHECKS.forEach(function(c){
+      var on = LS.get('reunion.chk.' + c.id) === '1';
+      var row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'chk' + (on ? ' on' : '');
+      row.setAttribute('aria-pressed', on ? 'true' : 'false');
+
+      var box = document.createElement('span');
+      box.className = 'box';
+      box.textContent = on ? '✓' : '';
+      var ct = document.createElement('span');
+      ct.className = 'ct';
+      var b = document.createElement('b');
+      b.textContent = c.t;
+      var em = document.createElement('em');
+      em.textContent = c.d;
+      ct.appendChild(b);
+      ct.appendChild(em);
+      row.appendChild(box);
+      row.appendChild(ct);
+
+      row.addEventListener('click', function(){
+        var now = !row.classList.contains('on');
+        if(now){
+          row.classList.add('on');
+          box.textContent = '✓';
+          LS.set('reunion.chk.' + c.id, '1');
+        } else {
+          row.classList.remove('on');
+          box.textContent = '';
+          LS.del('reunion.chk.' + c.id);
+        }
+        row.setAttribute('aria-pressed', now ? 'true' : 'false');
+        updateCheckProgress();
+      });
+      wrap.appendChild(row);
+    });
+    updateCheckProgress();
+  }
+
+  function updateCheckProgress(){
+    var done = 0;
+    for(var i=0;i<CHECKS.length;i++){ if(LS.get('reunion.chk.' + CHECKS[i].id) === '1') done++; }
+    $('chkCount').textContent = done + ' / ' + CHECKS.length;
+    $('chkBar').style.width = Math.round(done / CHECKS.length * 100) + '%';
+  }
+
+  /* ---------- 결과 텍스트 ---------- */
+  function diagText(){
+    var res = computeDiag(state.ans);
+    var plan = planFor(state.ans);
+    var tpls = templatesFor(state.ans);
+    var label = function(qid, val){
+      var q = null;
+      for(var i=0;i<DIAG.length;i++){ if(DIAG[i].id === qid) q = DIAG[i]; }
+      if(!q) return '';
+      var want = val || DEF[qid] || q.opts[0].v;
+      for(var j=0;j<q.opts.length;j++){ if(q.opts[j].v === want) return q.opts[j].t; }
+      return '';
+    };
+    var lines = [];
+    lines.push('💘 재회 확률 & 카톡 온도 진단');
+    lines.push('재회 가능성 ' + res.pct + '% · ' + STAGES[res.stage].name);
+    lines.push('사유: ' + label('q1', state.ans.q1) + ' / 연락: ' + label('q2', state.ans.q2) + ' / 공백기: ' + label('q3', state.ans.q3));
+    lines.push('');
+    lines.push('✅ 오늘 당장 할 일');
+    plan.dos.forEach(function(x, i){ lines.push((i+1) + '. ' + x); });
+    lines.push('🚫 절대 금지');
+    plan.donts.forEach(function(x, i){ lines.push((i+1) + '. ' + x); });
+    lines.push('');
+    lines.push('💬 추천 첫 카톡');
+    tpls.forEach(function(tp, i){ lines.push((i+1) + '. ' + tp.text); });
+    lines.push('');
+    lines.push('📘 상황별 재회 카톡 30선 전자책 (준비 중)');
+    return lines.join('\n');
+  }
+
+  function toneTextOut(){
+    var r = analyzeTone(state.tone.text, state.tone);
+    var lines = [];
+    lines.push('💬 카톡 온도 분석');
+    lines.push('상대 답장: “' + (state.tone.text || '(입력 없음)') + '”');
+    lines.push('호감도 ' + r.ho + ' · 거리감 ' + r.dist + ' · 방어기제 ' + r.guard);
+    lines.push(r.headline);
+    lines.push('');
+    r.replies.forEach(function(rep){ lines.push('[' + rep.label + '] ' + rep.text); });
+    lines.push('');
+    lines.push('🚫 피해야 할 답장: ' + r.worst.text);
+    lines.push('이유: ' + r.worst.why);
+    return lines.join('\n');
+  }
+
+  function timerTextOut(){
+    var info = dayInfo(state.date, offsetFor(state.ans));
+    var lines = [];
+    if(!info){
+      lines.push('⏳ 공백기 타이머 — 이별한 날을 아직 입력하지 않았어요.');
+    } else {
+      lines.push('⏳ 공백기 D+' + info.days + '일째');
+      lines.push('첫 연락 적기: D+' + info.off + ' ~ D+' + (info.off + 10) +
+        ' (' + fmtDate(info.start) + ' ~ ' + fmtDate(info.end) + ')');
+      lines.push(info.msg);
+    }
+    var done = 0;
+    var todo = [];
+    for(var i=0;i<CHECKS.length;i++){
+      if(LS.get('reunion.chk.' + CHECKS[i].id) === '1') done++;
+      else todo.push('- ' + CHECKS[i].t);
+    }
+    lines.push('');
+    lines.push('🧾 체크리스트 ' + done + ' / ' + CHECKS.length);
+    if(todo.length){ lines.push('남은 것:'); lines.push(todo.join('\n')); }
+    lines.push('');
+    lines.push('📘 상황별 재회 카톡 30선 전자책 (준비 중)');
+    return lines.join('\n');
+  }
+
+  function currentTab(){
+    var on = document.querySelector('.tab.on');
+    return on ? on.getAttribute('data-panel') : 'diagnosis';
+  }
+
+  function copyCurrent(){
+    var t = currentTab();
+    if(t === 'tone') copyText(toneTextOut(), '카톡 온도 결과를 복사했어요 ✓');
+    else if(t === 'timer') copyText(timerTextOut(), '공백기 결과를 복사했어요 ✓');
+    else copyText(diagText(), '진단 결과를 복사했어요 ✓');
+  }
+
+  /* ---------- 탭 ---------- */
+  function showTab(name, remember){
+    var tabs = document.querySelectorAll('.tab');
+    for(var i=0;i<tabs.length;i++){
+      var on = tabs[i].getAttribute('data-panel') === name;
+      tabs[i].classList.toggle('on', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    var panels = document.querySelectorAll('.panel');
+    for(var j=0;j<panels.length;j++){
+      panels[j].classList.toggle('on', panels[j].id === 'panel-' + name);
+    }
+    if(remember !== false) SS.set('reunion.tab', name);
+    window.scrollTo(0, 0);
+  }
+
+  function bindTabs(){
+    var tabs = document.querySelectorAll('.tab');
+    for(var i=0;i<tabs.length;i++){
+      (function(b){
+        b.addEventListener('click', function(){ showTab(b.getAttribute('data-panel')); });
+      })(tabs[i]);
+    }
+    var q = null;
+    var m = /[?&]tab=(diagnosis|tone|timer)/.exec(String(location.search || ''));
+    if(m) q = m[1];
+    if(q && document.getElementById('panel-' + q)){ showTab(q, false); return; }
+    var saved = SS.get('reunion.tab');
+    if(saved && document.getElementById('panel-' + saved)) showTab(saved, false);
+  }
+
+  /* ---------- init ---------- */
+  function loadSaved(){
+    DIAG.forEach(function(q){
+      var v = LS.get('reunion.diag.' + q.id);
+      if(v){
+        for(var i=0;i<q.opts.length;i++){ if(q.opts[i].v === v) state.ans[q.id] = v; }
+      }
+    });
+    var d = LS.get('reunion.breakupDate');
+    if(d && /^\d{4}-\d{2}-\d{2}$/.test(d)) state.date = d;
+
+    var tn = LS.get('reunion.tone.text');
+    if(tn !== null) state.tone.text = tn;
+    var keys = ['len','emoji','q','speed'];
+    keys.forEach(function(k){
+      var v = LS.get('reunion.tone.' + k);
+      if(v) state.tone[k] = v;
+    });
+  }
+
+  /* ---------- 서비스 워커 (오프라인 캐시) ---------- */
+  function registerSW(){
+    if(!('serviceWorker' in navigator)) return;
+    try{
+      navigator.serviceWorker.register('./sw.js', {scope:'./'}).catch(function(){});
+    }catch(e){}
+  }
+
+  function init(){
+    loadSaved();
+    buildDiagForm();
+    buildStyleForm();
+    bindToneText();
+    bindTabs();
+    renderDate();
+    bindDate();
+    buildChecks();
+    refreshDiag(false);
+    refreshTone();
+    refreshTimer();
+    renderLastChip();
+    applyConfig();
+    bindShare();
+    bindInstall();
+    registerSW();
+    var btn = $('copyResult');
+    if(btn) btn.addEventListener('click', copyCurrent);
+    var jump = $('jumpResult');
+    if(jump) jump.addEventListener('click', function(){
+      var el = $('diagResult');
+      if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+    var sheetClose = $('sheetClose');
+    if(sheetClose) sheetClose.addEventListener('click', closeSheet);
+    var sheet = $('sheet');
+    if(sheet) sheet.addEventListener('click', function(e){ if(e.target === sheet) closeSheet(); });
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
