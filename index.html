@@ -2606,6 +2606,7 @@
         ? '<a class="btn primary wide" href="' + CONFIG.reportUrl + '" target="_blank" rel="noopener">' + won(rep.price) + ' 결제하고 열기</a>'
         : '<button class="btn primary wide" type="button" data-soon="1">' + won(rep.price) + ' 결제 연결 준비 중</button>') +
       '<button class="btn ghost wide" type="button" style="margin-top:8px" id="sheetPreview">15초 체험으로 먼저 보기</button>' +
+      '<button class="btn ghost wide" type="button" style="margin-top:8px" data-close="1">닫기</button>' +
       '<p class="note" style="text-align:center">결제 연결 전이야. 그동안은 15초 체험으로 잠금을 열어볼 수 있어.</p>');
     var sp = $('#sheetPreview');
     if (sp) sp.addEventListener('click', function(){ closeSheet(); startPreview(); });
@@ -2698,8 +2699,9 @@
     if (wc) wc.addEventListener('click', closeWiz);
     document.addEventListener('keydown', function(e){
       if (e.key === 'Escape'){
-        if (sheetEl.classList.contains('on')){ closeSheet(); return; }
-        if (wizEl.classList.contains('on')) closeWiz();
+        var hadSheet = sheetEl.classList.contains('on');
+        closeSheet();
+        if (!hadSheet && wizEl.classList.contains('on')) closeWiz();
         return;
       }
       if (!wizEl.classList.contains('on') || !W.rep) return;
