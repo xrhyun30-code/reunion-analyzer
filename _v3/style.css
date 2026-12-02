@@ -367,6 +367,8 @@
   .qprogline{display:flex;gap:4px;margin-top:20px}
   .qprogline i{flex:1 1 0;height:3px;border-radius:99px;background:rgba(255,255,255,.09)}
   .qprogline i.done{background:rgba(242,201,122,.75)}
+  .kbdhint{display:none}
+  @media (min-width:900px){ .kbdhint{display:inline} }
 
   /* ---------------- 리포트 결과 ---------------- */
   .rephero{position:relative;border-radius:24px;padding:20px 18px 18px;overflow:hidden;

@@ -414,6 +414,7 @@
   function renderQ(){
     var rep = W.rep, i = W.step, q = rep.qs[i];
     W.lock = false;
+    W.keyMode = false;
     $('#wizTitle').textContent = rep.em + ' ' + rep.short + ' · ' + rep.no + '번 리포트';
     progress(rep, i);
     var picked = W.ans[q.id];
@@ -433,7 +434,7 @@
       '<button class="btn primary" type="button" id="qNext"' + (picked ? '' : ' disabled') + '>' +
       (i === rep.qs.length - 1 ? '리포트 보기' : '다음') + '</button>' +
       '</div>' +
-      '<p class="wizhint">답은 이 기기에만 저장돼. 나중에 이어서 해도 돼.</p>';
+      '<p class="wizhint">답은 이 기기에만 저장돼. 나중에 이어서 해도 돼.<span class="kbdhint"> · 키보드는 1~' + q.opts.length + '번으로도 골라</span></p>';
     $('#wizBody').innerHTML = html;
     $('#wizScroll').scrollTop = 0;
 
@@ -445,6 +446,11 @@
         $('#qNext').disabled = false;
         var st = reportState(rep.id);
         st.answers = W.ans; st.step = i; st.done = false; saveReportState(rep.id, st);
+        if (W.keyMode){
+          W.keyMode = false;
+          nextQ();
+          return;
+        }
         if (W.lock) return;
         W.lock = true;
         setTimeout(function(){
@@ -674,6 +680,18 @@
     if (wc) wc.addEventListener('click', closeWiz);
     document.addEventListener('keydown', function(e){
       if (e.key === 'Escape' && wizEl.classList.contains('on')) closeWiz();
+      if (!wizEl.classList.contains('on') || !W.rep) return;
+      if (e.key >= '1' && e.key <= '9'){
+        var btns = $$('#wizBody .qopt');
+        var idx = parseInt(e.key, 10) - 1;
+        if (btns[idx]){ e.preventDefault(); W.keyMode = true; btns[idx].click(); }
+      } else if (e.key === 'ArrowRight'){
+        var nb2 = $('#qNext');
+        if (nb2 && !nb2.disabled){ e.preventDefault(); nb2.click(); }
+      } else if (e.key === 'ArrowLeft'){
+        var bb2 = $('#qBack');
+        if (bb2){ e.preventDefault(); bb2.click(); }
+      }
     });
 
     openIntro();
