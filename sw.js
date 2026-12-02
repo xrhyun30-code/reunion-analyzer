@@ -4,7 +4,7 @@
  *
  * 내용을 수정해서 새로 배포할 때는 아래 VERSION 을 올려 주세요. (캐시가 새로 깔림)
  */
-var VERSION = '2.0.2';
+var VERSION = '3.0.0';
 var SHELL_CACHE = 'reunion-shell-v' + VERSION;
 var RUNTIME_CACHE = 'reunion-runtime-v' + VERSION;
 
@@ -17,7 +17,8 @@ var SHELL = [
   './icons/icon-512-maskable.png',
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
-  './icons/og-1200x630.png'
+  './icons/og-1200x630.png',
+  './assets/hero-luxury.jpg'
 ];
 
 self.addEventListener('install', function (event) {
