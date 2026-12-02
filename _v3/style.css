@@ -3,6 +3,14 @@
      웜 아이보리 × 차콜 × 앤틱골드 · 에디토리얼 매거진 톤
      외부 폰트/CDN 없이 단독 동작
      ===================================================================== */
+  /* 여지 세리프 — 배포본에 쓰인 글자만 잘라낸 Noto Serif KR (99KB woff2) */
+  @font-face{
+    font-family:'YEOJI Serif';
+    font-style:normal;
+    font-weight:400 800;
+    font-display:swap;
+    src:url(assets/yeoji-serif.woff2) format('woff2');
+  }
   :root{
     --paper:#F7F4EE;
     --paper2:#F1ECE2;
@@ -26,7 +34,7 @@
     --shadow-sm:0 2px 6px rgba(28,25,23,.05), 0 12px 28px rgba(28,25,23,.05);
     --radius:18px;
     --font:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
-    --serif:'Nanum Myeongjo','AppleMyeongjo','Apple SD Gothic Neo','Noto Serif KR',Georgia,'Times New Roman',serif;
+    --serif:'Hahmlet','YEOJI Serif','Nanum Myeongjo','AppleMyeongjo','Noto Serif KR',Georgia,'Times New Roman',serif;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;background:var(--paper)}

@@ -18,7 +18,8 @@ var SHELL = [
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
   './icons/og-1200x630.png',
-  './assets/hero-yeoji.jpg'
+  './assets/hero-yeoji.jpg',
+  './assets/yeoji-serif.woff2'
 ];
 
 self.addEventListener('install', function (event) {

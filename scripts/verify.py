@@ -108,6 +108,12 @@ if os.path.exists(mini):
     kb2 = os.path.getsize(mini) / 1024
     check(kb2 <= 90, "미니앱 히어로 %.1fKB (≤90KB)" % kb2)
 check("var HERO_SRC = 'assets/hero-yeoji.jpg';" in src, "HERO_SRC 상수 경로")
+font = os.path.join(ROOT, "assets", "yeoji-serif.woff2")
+check(os.path.exists(font), "여지 세리프 서브셋 폰트 존재")
+if os.path.exists(font):
+    fkb = os.path.getsize(font) / 1024
+    check(fkb <= 140, "세리프 폰트 %.0fKB (≤140KB)" % fkb)
+check("@font-face" in src and "'YEOJI Serif'" in src, "세리프 @font-face 정의")
 
 # ------------------------------------------------------------------ 3. manifest
 print("\n[3] manifest · 아이콘 · 서비스워커")
@@ -443,6 +449,8 @@ else:
     check(not re.findall(r'(?:src|href)="https?://', ms), "외부 참조 없음")
     check(not re.findall(r'(?:src|href)="assets/', ms), "상대 자원 참조 없음")
     check("data:image/jpeg;base64," in ms, "히어로 base64 인라인")
+    check("data:font/woff2;base64," in ms, "세리프 폰트 base64 인라인")
+    check("assets/yeoji-serif.woff2" not in ms, "폰트 상대 경로 없음")
     check(ms.count("data:image/jpeg;base64,") == 1, "히어로 base64 1회만 (중복 없음)")
     check("<title>여지 · 매일 밤 이별</title>" in ms, "미니앱 제목")
     size_kb = len(ms.encode("utf-8")) / 1024

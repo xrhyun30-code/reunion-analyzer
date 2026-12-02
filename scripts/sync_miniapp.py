@@ -28,6 +28,7 @@ APP = os.path.dirname(HERE)
 SRC = os.path.join(APP, "index.html")
 DST = os.path.join(ROOT, "miniapps", "reunion-analyzer", "index.html")
 HERO = os.path.join(APP, "assets", "hero-yeoji-mini.jpg")
+FONT = os.path.join(APP, "assets", "yeoji-serif.woff2")
 
 TITLE = "여지 · 매일 밤 이별"
 OLD_CONST = "var HERO_SRC = 'assets/hero-yeoji.jpg';"
@@ -58,6 +59,15 @@ def main():
     b64 = base64.b64encode(open(HERO, "rb").read()).decode("ascii")
     out = out.replace(OLD_CONST, "var HERO_SRC = 'data:image/jpeg;base64," + b64 + "';")
 
+    # 여지 세리프 → base64 data URI (미니앱은 파일을 함께 들고 다니지 않는다)
+    font_ref = "url(assets/yeoji-serif.woff2)"
+    if font_ref not in out:
+        sys.exit("@font-face 의 폰트 경로를 찾지 못했습니다")
+    if not os.path.exists(FONT):
+        sys.exit("세리프 폰트가 없습니다: %s" % FONT)
+    fb64 = base64.b64encode(open(FONT, "rb").read()).decode("ascii")
+    out = out.replace(font_ref, "url(data:font/woff2;base64," + fb64 + ")")
+
     # 외부 의존성·상대 자원 확인 (미니앱은 네트워크가 막혀 있다)
     bad = re.findall(r'(?:src|href)="(https?://[^"]+)"', out)
     bad += re.findall(r'<link[^>]+rel="manifest"', out)
@@ -70,7 +80,7 @@ def main():
         f.write(out)
     size = len(out.encode("utf-8"))
     print("wrote", os.path.relpath(DST, ROOT), size, "bytes",
-          "(hero %d KB)" % (os.path.getsize(HERO) // 1024))
+          "(hero %d KB · font %d KB)" % (os.path.getsize(HERO) // 1024, os.path.getsize(FONT) // 1024))
     if size > 420_000:
         print("WARN: 미니앱 HTML 이 420KB 를 넘습니다")
 
