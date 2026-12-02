@@ -112,11 +112,14 @@
   .hero{padding:22px 0 10px}
   .hero-grid{display:grid;grid-template-columns:1fr 100px;gap:6px;align-items:start}
   .hero-copy{min-width:0}
-  .brandrow{display:flex;align-items:center;gap:8px}
+  .brandrow{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .ben{font-weight:700;letter-spacing:.02em;opacity:.85}
+  @media (max-width:559px){ .ben{display:none} }
   .hero .brand{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);white-space:nowrap;overflow:hidden}
   .hero .brand i{width:5px;height:5px;border-radius:50%;background:var(--coral);display:inline-block;box-shadow:0 0 10px var(--coral);flex:0 0 auto}
   .sharebtn{margin-left:auto;flex:0 0 auto;font:inherit;font-size:11px;font-weight:800;color:var(--gold);
     background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:999px;padding:5px 10px;cursor:pointer}
+  h1,h2,h3,h4,p,li,span,div,button{word-break:keep-all;overflow-wrap:break-word}
   h1{margin:9px 0 7px;font-size:24px;line-height:1.3;letter-spacing:-.035em;font-weight:800}
   h1 em{font-style:normal;background:linear-gradient(115deg,var(--gold2),var(--gold) 45%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero .sub{margin:0;color:var(--ink2);font-size:12.5px;line-height:1.55}
@@ -335,7 +338,7 @@
   .bars{display:flex;flex-direction:column;gap:8px}
   .bar{display:grid;grid-template-columns:64px 1fr 34px;align-items:center;gap:8px;font-size:12px;color:var(--ink2)}
   .bar .tr{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
-  .bar .fl{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--lav),var(--gold));transition:width .8s ease}
+  .bar .fl{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--lav),var(--gold));transition:width .8s ease}
   .bar b{font-size:11.5px;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
   .thoughts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
   .thoughts li{position:relative;padding-left:15px;font-size:12.5px;line-height:1.55;color:var(--ink2)}
@@ -407,12 +410,12 @@
 
   <!-- ===================== HERO ===================== -->
   <header class="hero">
+    <div class="brandrow">
+      <div class="brand"><i></i> 매일 밤 이별 <span class="ben">· Luna's Night Letter</span></div>
+      <button class="sharebtn" type="button" id="shareBtn">공유</button>
+    </div>
     <div class="hero-grid">
       <div class="hero-copy">
-        <div class="brandrow">
-          <div class="brand"><i></i> 매일 밤 이별 · Luna's Night Letter</div>
-          <button class="sharebtn" type="button" id="shareBtn">공유</button>
-        </div>
         <h1>지금 그 사람, <em>진짜 속마음</em>은 어떨까</h1>
         <p class="sub">수만 건의 이별·카톡 패턴을 정리한 밤의 상담사 <b>루나</b>가 오늘 밤 네 질문에 조용히 답해줄게.</p>
       </div>
@@ -448,8 +451,6 @@
         <circle cx="36" cy="88" r="1.2" fill="#fff" opacity=".5"/>
 
         <g class="moonfloat">
-          <!-- 언덕 -->
-          <path d="M0 176 C 46 160, 96 168, 138 172 C 186 177, 236 166, 300 174 L300 190 L0 190Z" fill="#131A3C" opacity=".85"/>
           <!-- 꼬리 -->
           <path d="M126 158 C 146 158, 152 142, 144 130 C 141 125, 134 126, 135 132 C 138 139, 136 147, 124 149"
                 fill="none" stroke="url(#catg)" stroke-width="8.5" stroke-linecap="round"/>
@@ -485,7 +486,7 @@
     </div>
 
     <div class="luna-say">
-      <span class="av" aria-hidden="true">🐈‍⬛</span>
+      <span class="av" aria-hidden="true">🌙</span>
       <p><span class="who" id="lunaWho">LUNA · 오늘의 인사</span><span id="lunaGreet">오늘도 그 사람 생각으로 하루를 닫았구나. 앉아, 들어줄게.</span></p>
       <span class="dchip off" id="dchip">D+0</span>
     </div>
@@ -732,7 +733,7 @@
 
 <!-- ===================== SHEET / TOAST ===================== -->
 <div class="backdrop" id="backdrop"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
   <div class="grab"></div>
   <div id="sheetBody"></div>
 </div>
@@ -816,11 +817,13 @@
     $('#sheetBody').innerHTML = html;
     backdropEl.classList.add('on');
     sheetEl.classList.add('on');
+    sheetEl.setAttribute('aria-hidden', 'false');
     sheetEl.scrollTop = 0;
   }
   function closeSheet(){
     backdropEl.classList.remove('on');
     sheetEl.classList.remove('on');
+    sheetEl.setAttribute('aria-hidden', 'true');
   }
   backdropEl.addEventListener('click', closeSheet);
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeSheet(); });
