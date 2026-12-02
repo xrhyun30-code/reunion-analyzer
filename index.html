@@ -320,8 +320,8 @@
   .repcard .rtime{font-size:11px;color:var(--ink3)}
   .repcard .rgo{margin-left:auto;font-size:12px;font-weight:800;color:#241A06;background:linear-gradient(135deg,var(--gold2),var(--gold));
     border-radius:999px;padding:7px 13px;white-space:nowrap}
-  .repcard .rdone{position:absolute;top:0;right:0;font-size:9.5px;font-weight:900;letter-spacing:.08em;color:#08120D;
-    background:linear-gradient(135deg,#A8F0CD,var(--mint));border-bottom-left-radius:12px;padding:5px 10px}
+  .repcard .rdone{flex:0 0 auto;font-size:9px;font-weight:900;letter-spacing:.04em;color:#08120D;
+    background:linear-gradient(135deg,#A8F0CD,var(--mint));border-radius:999px;padding:4px 8px;white-space:nowrap}
   .repline{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--ink2);background:rgba(255,255,255,.035);
     border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-top:12px}
   .repline .em{flex:0 0 auto}
@@ -514,10 +514,10 @@
   .repfoot .btn{min-width:200px}
 
   /* ---------------- sheet / toast ---------------- */
-  .backdrop{position:fixed;inset:0;z-index:80;background:rgba(4,6,16,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  .backdrop{position:fixed;inset:0;z-index:180;background:rgba(4,6,16,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
     opacity:0;pointer-events:none;transition:opacity .25s}
   .backdrop.on{opacity:1;pointer-events:auto}
-  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:81;max-height:88vh;overflow:auto;transform:translateY(102%);
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:181;max-height:88vh;overflow:auto;transform:translateY(102%);
     transition:transform .32s cubic-bezier(.2,.85,.25,1);background:linear-gradient(180deg,#1C2350,#12172F);
     border-top-left-radius:24px;border-top-right-radius:24px;border-top:1px solid rgba(242,201,122,.3);
     padding:18px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px rgba(0,0,0,.6)}
@@ -2370,8 +2370,9 @@
       var st = reportState(rep.id);
       var done = st.done && Object.keys(st.answers).length === rep.qs.length;
       return '<div class="repcard" role="button" tabindex="0" data-rep="' + rep.id + '">' +
-        (done ? '<span class="rdone">완료 · 다시 보기</span>' : '') +
-        '<div class="rtop"><span class="rno">REPORT ' + rep.no + '</span><span class="rq">' + rep.qs.length + '문항 · 약 ' + rep.mins + '분</span></div>' +
+        '<div class="rtop"><span class="rno">REPORT ' + rep.no + '</span>' +
+        (done ? '<span class="rdone">완료</span>' : '') +
+        '<span class="rq">' + rep.qs.length + '문항 · 약 ' + rep.mins + '분</span></div>' +
         '<div class="rbody"><h4><span class="em">' + rep.em + '</span>' + rep.title + '</h4>' +
         '<p class="rdesc">' + rep.desc + '</p>' +
         '<div class="rfoot"><span class="rprice">' + won(rep.price) + '</span>' +
@@ -2418,7 +2419,7 @@
     renderQ();
   }
   function progress(rep, step){
-    var pct = Math.round((step / rep.qs.length) * 100);
+    var pct = Math.round(((step + 1) / rep.qs.length) * 100);
     $('#wizFill').style.width = pct + '%';
     $('#wizStep').textContent = Math.min(step + 1, rep.qs.length) + ' / ' + rep.qs.length;
   }

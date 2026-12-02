@@ -359,8 +359,9 @@
       var st = reportState(rep.id);
       var done = st.done && Object.keys(st.answers).length === rep.qs.length;
       return '<div class="repcard" role="button" tabindex="0" data-rep="' + rep.id + '">' +
-        (done ? '<span class="rdone">완료 · 다시 보기</span>' : '') +
-        '<div class="rtop"><span class="rno">REPORT ' + rep.no + '</span><span class="rq">' + rep.qs.length + '문항 · 약 ' + rep.mins + '분</span></div>' +
+        '<div class="rtop"><span class="rno">REPORT ' + rep.no + '</span>' +
+        (done ? '<span class="rdone">완료</span>' : '') +
+        '<span class="rq">' + rep.qs.length + '문항 · 약 ' + rep.mins + '분</span></div>' +
         '<div class="rbody"><h4><span class="em">' + rep.em + '</span>' + rep.title + '</h4>' +
         '<p class="rdesc">' + rep.desc + '</p>' +
         '<div class="rfoot"><span class="rprice">' + won(rep.price) + '</span>' +
@@ -407,7 +408,7 @@
     renderQ();
   }
   function progress(rep, step){
-    var pct = Math.round((step / rep.qs.length) * 100);
+    var pct = Math.round(((step + 1) / rep.qs.length) * 100);
     $('#wizFill').style.width = pct + '%';
     $('#wizStep').textContent = Math.min(step + 1, rep.qs.length) + ' / ' + rep.qs.length;
   }
