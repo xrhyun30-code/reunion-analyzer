@@ -95,7 +95,7 @@
       var cut = n.text.length > 150 ? n.text.slice(0, 150) + '…' : n.text;
       var q = noteQuestion(rep, n.qid);
       var mood = noteMoodLabel(n.text);
-      html += '<div class="quotebox"><p>「' + esc(cut) + '」</p><span>' + (q ? esc(q) : '자유 서술') + (mood ? ' · ' + mood + '의 온도' : '') + '</span></div>';
+      html += '<div class="quotebox"><p>「' + esc(cut) + '」</p><span>' + (q ? esc(q) : '자유 서술') + (mood ? ' · ' + mood : '') + '</span></div>';
       html += pp(noteRead(n.text));
     });
     html += pp('여기서 읽은 것은 정답이 아니야. 다만 네가 쓴 문장과 네가 고른 답이 같은 곳을 가리킬 때, 그 방향은 꽤 믿을 만해.');
