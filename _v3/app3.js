@@ -601,7 +601,11 @@
     });
   }
   function resultHTML(rep, ans, notes){
-    var res = computeReport(rep, ans);
+    // 선택지 답에 자유 서술을 합쳐 리포트 엔진에 넘긴다 (원본 상태는 건드리지 않음)
+    var merged = {};
+    for (var k in ans){ if (Object.prototype.hasOwnProperty.call(ans, k)) merged[k] = ans[k]; }
+    if (notes) merged._notes = notes;
+    var res = computeReport(rep, merged);
     var nc = notesCount(notes);
     var html = '<div class="rephero">' +
       '<div class="rk">REPORT ' + rep.no + ' · ' + rep.qs.length + '문항 · 베타 무료 오픈</div>' +
