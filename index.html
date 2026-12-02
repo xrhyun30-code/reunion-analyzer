@@ -286,7 +286,7 @@
     box-shadow:0 16px 36px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.05)}
   .letter::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,231,184,.7),transparent)}
   .letter .lh{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;letter-spacing:.14em;color:var(--gold);font-weight:800;margin-bottom:10px}
-  .letter .body{font-family:var(--serif);font-size:14.5px;line-height:1.85;color:#F2EDE0;white-space:pre-wrap;word-break:keep-all}
+  .letter .body{-webkit-user-select:text;user-select:text;font-family:var(--serif);font-size:14.5px;line-height:1.85;color:#F2EDE0;white-space:pre-wrap;word-break:keep-all}
   .letter .sig{margin-top:14px;text-align:right;font-family:var(--serif);font-size:14px;color:var(--gold2)}
   .letter .quote{color:var(--gold2)}
   .past{margin-top:10px;display:flex;flex-direction:column;gap:7px}
@@ -828,13 +828,46 @@
   backdropEl.addEventListener('click', closeSheet);
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeSheet(); });
 
+  /* 복사: 클립보드 API → execCommand → 길게 눌러 복사 시트 순서로 떨어진다.
+     (미니앱 화면처럼 클립보드가 막힌 곳에서도 문장을 가져갈 수 있게) */
   function copyText(t, okMsg){
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(t).then(function(){ toast(okMsg || '복사했어 ✓'); },
-        function(){ toast('복사가 안 됐어. 길게 눌러 복사해 줘.'); });
-    } else {
-      toast('길게 눌러 복사해 줘.');
+    function last(){ showCopySheet(t); }
+    function execFallback(){
+      var ta = document.createElement('textarea');
+      ta.value = t;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;border:0;padding:0';
+      document.body.appendChild(ta);
+      var done = false;
+      try{
+        ta.select();
+        ta.setSelectionRange(0, t.length);
+        done = document.execCommand('copy');
+      }catch(e){ done = false; }
+      document.body.removeChild(ta);
+      if (done) toast(okMsg || '복사했어 ✓');
+      else last();
     }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg || '복사했어 ✓'); }, execFallback);
+    } else {
+      execFallback();
+    }
+  }
+  function showCopySheet(t){
+    openSheet('<h3 id="sheetTitle">복사할 문장</h3>' +
+      '<p class="sh-sub">아래 글을 길게 눌러 전체 선택한 뒤 복사해 줘.</p>' +
+      '<div id="copyBox" style="white-space:pre-wrap;font-size:13px;line-height:1.75;color:#F2EDE0;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:13px;-webkit-user-select:text;user-select:text">' + esc(t) + '</div>' +
+      '<button class="btn ghost wide" type="button" style="margin-top:10px" data-close="1">닫기</button>');
+    bindSheet();
+    try{
+      var box = document.getElementById('copyBox');
+      var r = document.createRange();
+      r.selectNodeContents(box);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+    }catch(e){}
   }
 
   /* ============ 데이터: 인사 · 한마디 ============ */
