@@ -3,7 +3,7 @@
 관계를 정리하는 작은 시간. `miniapps/reunion-analyzer/index.html`(Pickle 미니앱)과 같은 페이지를
 웹 표준 PWA로 올려, 앱스토어 없이 **아이폰 사파리 "홈 화면에 추가"** 로 앱처럼 쓰게 한다.
 
-- 라이브: <https://xrhyun30-code.github.io/reunion-analyzer/>
+- 웹 배포: 내려감 (공개 주소 사용 중지)
 - 외부 요청 **0개** (폰트·CDN·분석 도구 없음). 폰트는 시스템 한글 폰트로 떨어진다.
 - 입력한 편지·선택은 `localStorage` 에만 남고 **서버로 가지 않는다**.
 - 웜 아이보리 × 차콜 × 앤틱골드 매거진 톤, 모바일 퍼스트 + `data-wide` 넓은 화면 레이아웃.
